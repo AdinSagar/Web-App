@@ -33,7 +33,7 @@ const nextConfig: NextConfig = {
   typescript: { ignoreBuildErrors: true },
   eslint: { ignoreDuringBuilds: true },
   async headers() {
-    return ["/api/:path*", "/admin/:path*", "/super-admin/:path*", "/dashboard/:path*", "/staff-dashboard/:path*", "/onboarding/:path*", "/login", "/signup"].map(source=>({source,headers:[{key:"X-Robots-Tag",value:"noindex, nofollow"}]}));
+    return [{ source: "/downloads/FahamPesa-Windows-Offline-44fbd05.zip", headers: [{ key: "Content-Type", value: "application/zip" }, { key: "Content-Disposition", value: 'attachment; filename="FahamPesa-Windows-Offline-44fbd05.zip"' }, { key: "Cache-Control", value: "public, max-age=31536000, immutable" }, { key: "X-Content-Type-Options", value: "nosniff" }] }, ...["/api/:path*", "/admin/:path*", "/super-admin/:path*", "/dashboard/:path*", "/staff-dashboard/:path*", "/onboarding/:path*", "/login", "/signup"].map(source=>({source,headers:[{key:"X-Robots-Tag",value:"noindex, nofollow"}]}))];
   },
   async redirects() {
     return [
