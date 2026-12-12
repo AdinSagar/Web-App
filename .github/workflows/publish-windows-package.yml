@@ -1,0 +1,26 @@
+name: Publish verified Windows package
+on:
+  push:
+    branches: [codex/windows-offline-package-20261212]
+    paths: [.github/workflows/publish-windows-package.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: AdinSagar/Web-App
+      PACKAGE_SOURCE: 'https://sdmntprcentralus.oaiusercontent.com/files/00000000-be1c-81f5-ba29-1f638567f58d/raw?se=2026-12-12T10%3A52%3A27Z&sp=r&sv=2026-06-06&sr=b&scid=8da10bf4-288f-402f-a3fb-43c56b2a2ee4&skoid=add8ee7d-5fc7-451e-b06e-a82b2276cf62&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-12-11T12%3A08%3A03Z&ske=2026-12-12T12%3A08%3A03Z&sks=b&skv=2026-06-06&sig=5emmMxuklcPQsyz2XIvgAB/MxgmVymubSu7kPy4WX64%3D'
+    steps:
+      - name: Verify and publish approved archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 2 "$PACKAGE_SOURCE" -o FahamPesa-Windows-Offline-44fbd05.zip
+          echo "a028403173068f08a20b94732195dc278e587fca818c6bc61dd16c9f79c02c7a  FahamPesa-Windows-Offline-44fbd05.zip" > SHA256SUMS.txt
+          sha256sum --check SHA256SUMS.txt
+          unzip -tq FahamPesa-Windows-Offline-44fbd05.zip
+          unzip -p FahamPesa-Windows-Offline-44fbd05.zip tools/windows-pos/README.md > INSTALLATION.md
+          gh release create windows-offline-44fbd05 FahamPesa-Windows-Offline-44fbd05.zip SHA256SUMS.txt INSTALLATION.md --target be1787b8fe8de6b067d81af76d27f533e7d707f5 --title "FahamPesa Windows Offline 2026-12-12" --notes "Verified package from restaurant code 44fbd05ead3053a45eeb749d1b467086cabe4992. Windows 10/11 x64. Technician setup and physical equipment acceptance required. Downloading does not activate a restaurant. See INSTALLATION.md." --prerelease
