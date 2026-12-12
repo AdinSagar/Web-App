@@ -1,0 +1,27 @@
+{
+  "url": "https://fahampesa.com/downloads/FahamPesa-Windows-Offline-44fbd05.zip",
+  "status": 200,
+  "bytes": 23229348,
+  "sha256": "a028403173068f08a20b94732195dc278e587fca818c6bc61dd16c9f79c02c7a",
+  "contentDisposition": "attachment; filename=\"FahamPesa-Windows-Offline-44fbd05.zip\"",
+  "cacheControl": "public, max-age=31536000, immutable",
+  "authenticationRequired": false,
+  "pages": {
+    "/installation": 200,
+    "/apps": 200,
+    "/": 200
+  },
+  "deployment": {
+    "id": "b87fce5f-9b73-442a-9457-05ffad4633ab",
+    "status": "SUCCESS",
+    "commit": "ef8294d3921021d8c61262156fda8b3439d35318"
+  },
+  "browser": {
+    "page": "https://fahampesa.com/installation",
+    "getDesktopAppOpenedModal": true,
+    "windowsButton": "Download ZIP",
+    "downloadCompleted": true,
+    "loginRequired": false
+  },
+  "scope": "Public website distribution only. Restaurant activation, transaction API and database unchanged."
+}
