@@ -44,7 +44,7 @@ export function DownloadModal({ open, onOpenChange }: DownloadModalProps) {
   }
 
   const handleWindowsDownload = () => {
-    triggerDownload(BUSINESS_INSTALL_URL, 'FahamPesa-Windows-Offline-44fbd05.zip')
+    triggerDownload(BUSINESS_INSTALL_URL, 'FahamPesa-Windows-Offline-61eee875.zip')
   }
 
   const handleAndroidDownload = () => {

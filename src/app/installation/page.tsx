@@ -19,7 +19,7 @@ export default function InstallationPage() {
         <h1 className="font-archivo text-3xl sm:text-5xl font-semibold mb-5">Your restaurant. Connected locally.</h1>
         <p className="text-lg text-[#64748b] mb-7">Download the Windows package for the cashier computer. Connect waiter terminals and kitchen printers over the same local network.</p>
         <a href={BUSINESS_INSTALL_URL} download className="inline-flex items-center gap-2 bg-[#ff6b00] hover:bg-[#e65f00] text-white px-7 py-4 rounded-xl font-semibold"><Download size={20}/>Download Windows Offline ZIP</a>
-        <p className="text-sm text-[#64748b] mt-4">Windows 10/11 x64 · 22.2 MB · Release 44fbd05 · December 12, 2026</p>
+        <p className="text-sm text-[#64748b] mt-4">Windows 10/11 x64 · 23.3 MB · Release 61eee875 · December 12, 2026</p>
         <p className="mt-3 text-sm">No GitHub account required. Technician setup required.</p>
       </section>
       <section className="bg-white border border-gray-100 rounded-2xl p-6 sm:p-8 mt-10">
@@ -40,7 +40,7 @@ export default function InstallationPage() {
       <section className="bg-[#001031] text-white rounded-2xl p-6 sm:p-8 mt-6">
         <h2 className="text-xl font-semibold flex items-center gap-2 mb-3"><ShieldCheck size={22}/>Verify your download</h2>
         <p className="text-sm text-slate-300 mb-3">The ZIP should match this SHA-256 checksum. The installer also verifies the package manifest.</p>
-        <code className="block break-all text-xs sm:text-sm">a028403173068f08a20b94732195dc278e587fca818c6bc61dd16c9f79c02c7a</code>
+        <code className="block break-all text-xs sm:text-sm">546460f3037a3299357cdfb7b4aa80c83673f51ed945ec38c77eac2100fe9285</code>
         <a href="/downloads/SHA256SUMS.txt" className="inline-block underline mt-4">Download checksum</a>
         <p className="text-sm text-slate-300 mt-4">Windows installation, recovery, synchronization and simulated printing passed automated checks. Test your physical terminals and printers before customer activation. Local service upgrades require a verified package and the installation procedure.</p>
       </section>

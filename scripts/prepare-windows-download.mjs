@@ -2,11 +2,11 @@ import { createHash } from 'node:crypto';
 import { mkdir, writeFile, rename, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
-export const archiveName = 'FahamPesa-Windows-Offline-44fbd05.zip';
-export const expectedSha256 = 'a028403173068f08a20b94732195dc278e587fca818c6bc61dd16c9f79c02c7a';
-export const source = `https://github.com/AdinSagar/Web-App/releases/download/windows-offline-44fbd05/${archiveName}`;
+export const archiveName = 'FahamPesa-Windows-Offline-61eee875.zip';
+export const expectedSha256 = '546460f3037a3299357cdfb7b4aa80c83673f51ed945ec38c77eac2100fe9285';
+export const source = `https://github.com/AdinSagar/Web-App/releases/download/windows-offline-61eee875/${archiveName}`;
 export function verifyArchive(bytes) {
-  if (bytes.length !== 23229348 || createHash('sha256').update(bytes).digest('hex') !== expectedSha256) {
+  if (bytes.length !== 23333190 || createHash('sha256').update(bytes).digest('hex') !== expectedSha256) {
     throw new Error('Windows package integrity verification failed');
   }
 }
