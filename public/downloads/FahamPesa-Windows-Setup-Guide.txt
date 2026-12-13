@@ -6,8 +6,8 @@ Supported setup: one active branch, one cashier host, waiter terminals and dedic
 
 BEFORE INSTALLING
 1. Use Windows 10/11 x64 on the cashier and waiter computers.
-2. Connect the cashier, waiter and kitchen Ethernet printer to the same router.
-3. Reserve the cashier and kitchen printer IP addresses in the router.
+2. Connect the cashier, waiter POS, kitchen printer and waiter bill printer to the same router.
+3. Reserve the cashier, kitchen printer and waiter printer IP addresses in the router.
 4. Set the Windows restaurant network to Private.
 5. Install the receipt printer's Windows driver and print its Windows test page.
 6. Close previous FahamPesa sales screens. Keep existing data and backups.
@@ -21,7 +21,7 @@ INSTALL THE CASHIER
 2. Sign in with the restaurant owner email and password.
 3. Select the reserved cashier network address.
 4. Create a local owner password of 12 to 128 characters. Store it securely.
-5. Enter the kitchen printer's IPv4 address. Standard ESC/POS LAN printing uses port 9100.
+5. Enter the separate kitchen and waiter printer IPv4 addresses. ESC/POS LAN printing uses port 9100.
 6. Select the installed cashier receipt printer.
 7. Confirm the network address and closed sales screens, then click Install cashier.
 8. Leave the window open until setup finishes. Open the FahamPesa POS desktop shortcut.
@@ -35,11 +35,25 @@ The chef needs only the kitchen printer. No browser or extra device is required 
 
 TEST BEFORE SERVICE
 Use Settings > Printers & Hardware > Automatic restaurant printing for assignments,
-status and kitchen/cashier test tickets. The installer assigns the configured printers.
+status and kitchen/waiter/cashier test tickets. The installer assigns the configured printers.
 Test new orders, additional items, cancellations, reprints, partial payments and final
 payments. Check paper content, quantity, cooking notes and absence of prices on kitchen tickets.
 Disconnect each printer, restore it, disconnect internet, reconnect internet and restart Windows.
 Check queued jobs and cloud synchronization after recovery. Test the actual installed drivers.
+
+WAITER BILL PRINTING
+Place a separate 80mm ESC/POS Ethernet printer beside the waiter POS and connect it to
+the same router. During cashier setup, enter its reserved IP in Waiter bill printer IP.
+In printer settings its role is WAITER and local destination is waiter.
+Tap Print bill once from Open Orders or Kitchen. Hand the UNPAID customer bill to the
+guest to take to the cashier. It includes order/table details, prices and amount due.
+Printing does not record a payment. Existing partial payments reduce the printed balance.
+The cashier records payment and retains payment receipt printing and reprinting.
+Kitchen cooking tickets remain separate and contain no prices.
+Repeated taps on the unchanged bill reuse its queued job. Check paper before requesting
+a labelled copy from printer settings if the outcome is uncertain.
+Use Ethernet for a printer beside the waiter. A USB-only printer needs a configured
+Windows print station and driver. Connecting USB to the waiter alone is insufficient.
 
 DAILY OPERATION
 Keep the cashier computer and router powered on during service. The local network must

@@ -33,12 +33,13 @@ const nextConfig: NextConfig = {
   typescript: { ignoreBuildErrors: true },
   eslint: { ignoreDuringBuilds: true },
   async headers() {
-    return [{ source: "/downloads/FahamPesaSetup-cb792222.exe", headers: [{ key: "Content-Type", value: "application/octet-stream" }, { key: "Content-Disposition", value: 'attachment; filename="FahamPesaSetup.exe"' }, { key: "Cache-Control", value: "public, max-age=31536000, immutable" }, { key: "X-Content-Type-Options", value: "nosniff" }] }, ...["/api/:path*", "/admin/:path*", "/super-admin/:path*", "/dashboard/:path*", "/staff-dashboard/:path*", "/onboarding/:path*", "/login", "/signup"].map(source=>({source,headers:[{key:"X-Robots-Tag",value:"noindex, nofollow"}]}))];
+    return [{ source: "/downloads/FahamPesaSetup-6c2ee505.exe", headers: [{ key: "Content-Type", value: "application/octet-stream" }, { key: "Content-Disposition", value: 'attachment; filename="FahamPesaSetup.exe"' }, { key: "Cache-Control", value: "public, max-age=31536000, immutable" }, { key: "X-Content-Type-Options", value: "nosniff" }] }, ...["/api/:path*", "/admin/:path*", "/super-admin/:path*", "/dashboard/:path*", "/staff-dashboard/:path*", "/onboarding/:path*", "/login", "/signup"].map(source=>({source,headers:[{key:"X-Robots-Tag",value:"noindex, nofollow"}]}))];
   },
   async redirects() {
     return [
-      { source: "/downloads/FahamPesa-Windows-Offline-61eee875.zip", destination: "/downloads/FahamPesaSetup-cb792222.exe", permanent: false },
-      { source: "/downloads/FahamPesa-Windows-Offline-44fbd05.zip", destination: "/downloads/FahamPesaSetup-cb792222.exe", permanent: false },
+      { source: "/downloads/FahamPesaSetup-cb792222.exe", destination: "/downloads/FahamPesaSetup-6c2ee505.exe", permanent: false },
+      { source: "/downloads/FahamPesa-Windows-Offline-61eee875.zip", destination: "/downloads/FahamPesaSetup-6c2ee505.exe", permanent: false },
+      { source: "/downloads/FahamPesa-Windows-Offline-44fbd05.zip", destination: "/downloads/FahamPesaSetup-6c2ee505.exe", permanent: false },
       { source: "/business/guides/:path*", destination: "/guides/:path*", permanent: true },
       { source: "/subscription", destination: "/business/get-started", permanent: true },
       { source: "/pricing", destination: "/business/get-started", permanent: true },
