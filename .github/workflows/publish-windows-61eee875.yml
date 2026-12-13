@@ -1,0 +1,37 @@
+name: Publish verified Windows offline package
+on:
+  push:
+    branches: [codex/windows-download-61eee875]
+    paths: [.github/workflows/publish-windows-61eee875.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download and verify approved installation package
+        env:
+          PACKAGE_SOURCE: 'https://sdmntprcentralus.oaiusercontent.com/files/00000000-9c0c-81f5-b27a-062d32c82d70/raw?se=2026-12-13T01%3A48%3A26Z&sp=r&sv=2026-06-06&sr=b&scid=01a3a9e1-30cb-4eab-b0c5-41192308e268&skoid=add8ee7d-5fc7-451e-b06e-a82b2276cf62&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-12-12T21%3A51%3A32Z&ske=2026-12-13T21%3A51%3A32Z&sks=b&skv=2026-06-06&sig=TUXoALMqgJ7by3uePu2pjPg2Jr4WlPy6QrCVWVAfKJM%3D'
+        run: |
+          python3 - <<'PY'
+          import os,urllib.request,hashlib,zipfile,json,pathlib
+          p=pathlib.Path('FahamPesa-Windows-Offline-61eee875.zip')
+          with urllib.request.urlopen(os.environ['PACKAGE_SOURCE'],timeout=90) as r:p.write_bytes(r.read())
+          expected='546460f3037a3299357cdfb7b4aa80c83673f51ed945ec38c77eac2100fe9285'
+          assert len(p.read_bytes())==23333190
+          assert hashlib.sha256(p.read_bytes()).hexdigest()==expected
+          with zipfile.ZipFile(p) as z:
+            assert z.testzip() is None
+            manifest=z.read('manifest.json')
+            assert hashlib.sha256(manifest).hexdigest()=='5261caaa054bbaa5cf1aa607165905c58d047216ff1111fef706f9005da95628'
+            for f in json.loads(manifest)['files']:
+              assert hashlib.sha256(z.read(f['path'])).hexdigest()==f['sha256'],f['path']
+            pathlib.Path('INSTALLATION.md').write_bytes(z.read('tools/windows-pos/README.md'))
+          pathlib.Path('SHA256SUMS.txt').write_text(expected+'  '+p.name+'\n')
+          print('Verified exact archive and all 7941 manifest files.')
+          PY
+      - name: Publish immutable package for the website build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create windows-offline-61eee875 --repo AdinSagar/Web-App --target ef8294d3921021d8c61262156fda8b3439d35318 --title "Windows offline restaurant package 61eee875" --notes "Verified restaurant code 61eee87563382f2033c2875fb9c36ce9dad5692b. Automatic kitchen and payment printing, shared offline operation and Windows recovery. All 7941 package files verified. Technician setup and physical equipment acceptance required before customer installation. See INSTALLATION.md." FahamPesa-Windows-Offline-61eee875.zip INSTALLATION.md SHA256SUMS.txt
