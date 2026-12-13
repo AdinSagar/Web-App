@@ -17,21 +17,22 @@ export default function InstallationPage() {
         <Monitor className="mx-auto mb-4 text-[#ff6b00]" size={36}/>
         <p className="text-sm font-semibold tracking-wider mb-3">FAHAMPESA WINDOWS OFFLINE</p>
         <h1 className="font-archivo text-3xl sm:text-5xl font-semibold mb-5">Your restaurant. Connected locally.</h1>
-        <p className="text-lg text-[#64748b] mb-7">Download the Windows package for the cashier computer. Connect waiter terminals and kitchen printers over the same local network.</p>
-        <a href={BUSINESS_INSTALL_URL} download className="inline-flex items-center gap-2 bg-[#ff6b00] hover:bg-[#e65f00] text-white px-7 py-4 rounded-xl font-semibold"><Download size={20}/>Download Windows Offline ZIP</a>
-        <p className="text-sm text-[#64748b] mt-4">Windows 10/11 x64 · 23.3 MB · Release 61eee875 · December 12, 2026</p>
-        <p className="mt-3 text-sm">No GitHub account required. Technician setup required.</p>
+        <p className="text-lg text-[#64748b] mb-7">Install FahamPesa on the cashier computer. Connect waiter terminals and kitchen printers over the same local network.</p>
+        <a href={BUSINESS_INSTALL_URL} download className="inline-flex items-center gap-2 bg-[#ff6b00] hover:bg-[#e65f00] text-white px-7 py-4 rounded-xl font-semibold"><Download size={20}/>Download FahamPesa for Windows</a>
+        <p className="text-sm text-[#64748b] mt-4">Windows 10/11 x64 · 243.2 MB · Release cb792222 · December 12, 2026</p>
+        <p className="mt-3 text-sm">One installer for restaurant owners. No GitHub login or command entry.</p>
       </section>
       <section className="bg-white border border-gray-100 rounded-2xl p-6 sm:p-8 mt-10">
-        <h2 className="text-2xl font-semibold mb-5">Installation steps</h2>
+        <h2 className="text-2xl font-semibold mb-5">Installation steps</h2><p className="mb-5"><a href="/downloads/FahamPesa-Windows-Setup-Guide.txt" download className="underline">Download the team setup guide</a></p>
         <ol className="list-decimal pl-6 space-y-4 text-[#475569]">
-          <li>Download and extract the ZIP on the cashier computer. Open <code>tools/windows-pos/README.md</code> inside the extracted folder.</li>
-          <li>Your installer verifies the package, installs the required Node.js and PostgreSQL versions, and configures a stable cashier address with a trusted HTTPS certificate.</li>
-          <li>Follow the protected setup instructions to connect the authorized restaurant and install the cashier and printer services.</li>
-          <li>Connect the waiter terminals to the cashier address. Configure the 80mm USB or Ethernet printers.</li>
-          <li>Complete equipment acceptance before opening service: staff access, orders, payments, receipts, internet interruption, printer failure, backup restoration and power recovery.</li>
+          <li>Connect the cashier, waiter terminal and kitchen printer to the same private network. Reserve the cashier and kitchen printer addresses in your router.</li>
+          <li>Download and open FahamPesaSetup.exe on the cashier. Approve the Windows administrator prompt. The installer includes its required software.</li>
+          <li>Sign in with your restaurant owner account. Choose your cashier address, create a local owner password, enter the kitchen printer IP and select the installed receipt printer.</li>
+          <li>Click Install cashier. Keep the window open until setup finishes. Your existing restaurant records are imported.</li>
+          <li>Copy the FahamPesa Waiter Setup folder from the cashier desktop to the waiter computer. Open Connect-FahamPesa.exe and compare the connection code with the cashier.</li>
+          <li>Open FahamPesa POS. Set staff PINs and test both printers from Settings. Complete the equipment checks below before serving customers.</li>
         </ol>
-        <p className="mt-6 text-sm text-[#64748b]">This is an installation package, not a single-click setup wizard. Downloading does not activate a restaurant. Customer activation follows equipment acceptance and release authorization.</p>
+        <p className="mt-6 text-sm text-[#64748b]">Initial sign-in needs internet and an existing owner account. This installer supports one active branch per account and one cashier host. Close previous sales screens during setup. An existing local cashier is preserved and requires a supported migration. This release is unsigned, so Windows might display a publisher warning.</p>
       </section>
       <section className="grid sm:grid-cols-2 gap-5 mt-6">
         <article className="bg-white border border-gray-100 rounded-2xl p-6"><h2 className="text-xl font-semibold mb-3">During an internet outage</h2><p className="text-[#475569]">Supported restaurant orders and payments continue through the cashier computer over the local network. Synchronization resumes automatically when internet access returns. Keep the cashier computer and router powered on.</p></article>
@@ -39,10 +40,10 @@ export default function InstallationPage() {
       </section>
       <section className="bg-[#001031] text-white rounded-2xl p-6 sm:p-8 mt-6">
         <h2 className="text-xl font-semibold flex items-center gap-2 mb-3"><ShieldCheck size={22}/>Verify your download</h2>
-        <p className="text-sm text-slate-300 mb-3">The ZIP should match this SHA-256 checksum. The installer also verifies the package manifest.</p>
-        <code className="block break-all text-xs sm:text-sm">546460f3037a3299357cdfb7b4aa80c83673f51ed945ec38c77eac2100fe9285</code>
+        <p className="text-sm text-slate-300 mb-3">The downloaded EXE must match this SHA-256 checksum. The installer verifies its bundled files automatically.</p>
+        <code className="block break-all text-xs sm:text-sm">90cdf28e0d4b508692aa66cfd8f48dcd547d113092870d3e62c3715252d45744</code>
         <a href="/downloads/SHA256SUMS.txt" className="inline-block underline mt-4">Download checksum</a>
-        <p className="text-sm text-slate-300 mt-4">Windows installation, recovery, synchronization and simulated printing passed automated checks. Test your physical terminals and printers before customer activation. Local service upgrades require a verified package and the installation procedure.</p>
+        <p className="text-sm text-slate-300 mt-4">Before service, test a new order, additional items, a cancellation, partial and final payments, printer disconnection, internet loss and a Windows restart on your actual equipment. Keep the cashier and router powered on. Reinstalling never authorizes deleting existing sales.</p>
       </section>
     </main>
     <Footer />

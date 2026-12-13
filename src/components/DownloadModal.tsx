@@ -44,7 +44,7 @@ export function DownloadModal({ open, onOpenChange }: DownloadModalProps) {
   }
 
   const handleWindowsDownload = () => {
-    triggerDownload(BUSINESS_INSTALL_URL, 'FahamPesa-Windows-Offline-61eee875.zip')
+    triggerDownload(BUSINESS_INSTALL_URL, 'FahamPesaSetup.exe')
   }
 
   const handleAndroidDownload = () => {
@@ -172,9 +172,9 @@ export function DownloadModal({ open, onOpenChange }: DownloadModalProps) {
               Windows offline setup
             </p>
             <ol className="list-decimal pl-5 font-inter text-[16px] text-[#001031] space-y-2">
-              <li>Download and extract the Windows offline ZIP on the cashier computer</li>
-              <li>Ask your installer to follow tools/windows-pos/README.md inside the ZIP</li>
-              <li>Connect the terminals and printers, then complete equipment acceptance</li>
+              <li>Download and open FahamPesaSetup.exe on the cashier computer</li>
+              <li>Sign in as the owner and follow the installation wizard</li>
+              <li>Connect waiter terminals and test the kitchen and receipt printers</li>
             </ol>
             <Link href="/installation" onClick={() => onOpenChange(false)} className="underline">Windows setup guide</Link>
           </div>

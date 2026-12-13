@@ -1,0 +1,60 @@
+FAHAMPESA WINDOWS RESTAURANT SETUP
+
+Download: https://fahampesa.com/installation
+Use the same installer for each restaurant. Sign in with that restaurant's owner account.
+Supported setup: one active branch, one cashier host, waiter terminals and dedicated printers.
+
+BEFORE INSTALLING
+1. Use Windows 10/11 x64 on the cashier and waiter computers.
+2. Connect the cashier, waiter and kitchen Ethernet printer to the same router.
+3. Reserve the cashier and kitchen printer IP addresses in the router.
+4. Set the Windows restaurant network to Private.
+5. Install the receipt printer's Windows driver and print its Windows test page.
+6. Close previous FahamPesa sales screens. Keep existing data and backups.
+7. Connect to the internet for first sign-in and account import.
+
+INSTALL THE CASHIER
+1. Download and open FahamPesaSetup.exe. Approve the administrator prompt.
+   This release is unsigned. Windows might show an unknown-publisher warning.
+   For a verified FahamPesa download, use More info > Run anyway if SmartScreen offers it.
+   Managed computers might require their Windows administrator to approve installation.
+2. Sign in with the restaurant owner email and password.
+3. Select the reserved cashier network address.
+4. Create a local owner password of 12 to 128 characters. Store it securely.
+5. Enter the kitchen printer's IPv4 address. Standard ESC/POS LAN printing uses port 9100.
+6. Select the installed cashier receipt printer.
+7. Confirm the network address and closed sales screens, then click Install cashier.
+8. Leave the window open until setup finishes. Open the FahamPesa POS desktop shortcut.
+
+CONNECT THE WAITER
+1. Copy the FahamPesa Waiter Setup folder from the cashier desktop to the waiter.
+2. Open Connect-FahamPesa.exe and approve the administrator prompt.
+3. Compare its connection code with the cashier before accepting.
+4. Open FahamPesa POS and sign in with the assigned staff PIN.
+The chef needs only the kitchen printer. No browser or extra device is required there.
+
+TEST BEFORE SERVICE
+Use Settings > Printers & Hardware > Automatic restaurant printing for assignments,
+status and kitchen/cashier test tickets. The installer assigns the configured printers.
+Test new orders, additional items, cancellations, reprints, partial payments and final
+payments. Check paper content, quantity, cooking notes and absence of prices on kitchen tickets.
+Disconnect each printer, restore it, disconnect internet, reconnect internet and restart Windows.
+Check queued jobs and cloud synchronization after recovery. Test the actual installed drivers.
+
+DAILY OPERATION
+Keep the cashier computer and router powered on during service. The local network must
+remain connected during an internet outage. Orders and payments continue locally.
+Cloud synchronization resumes automatically after internet returns.
+Do not use old cloud sales screens for the same restaurant after local cashier activation.
+Never resend a ticket marked uncertain until someone checks the printer paper. Use the
+verification action, then a labelled reprint when needed. A network acknowledgment is not
+proof of paper output.
+
+RECOVERY
+If setup stops, reopen the same installer on the same cashier with the same account and
+network address. Do not delete the FahamPesa folders or database. Existing installations
+from another release, another cashier or multiple active branches need a supported migration.
+Backups are stored on the cashier under C:\ProgramData\FahamPesa\Backups. Keep an additional
+protected copy on separate storage and rehearse restoration before live use.
+Changing the cashier IP or replacing its machine requires reconnecting waiter terminals.
+Contact FahamPesa support before moving a live installation or changing its local TLS identity.
