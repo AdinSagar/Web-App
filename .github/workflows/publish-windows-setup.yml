@@ -1,0 +1,40 @@
+name: Publish verified guided Windows installer
+on:
+  push:
+    branches: [codex/windows-setup-6c2ee505]
+    paths: [.github/workflows/publish-windows-setup.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the tested Windows artifact
+        env:
+          PACKAGE_SOURCE: "https://sdmntprcentralus.oaiusercontent.com/files/00000000-c64c-81f5-9753-aa9bbad46761/raw?se=2026-12-13T05%3A27%3A09Z&sp=r&sv=2026-06-06&sr=b&scid=3a4f6bc9-9c28-42a0-9752-8a496dfa068f&skoid=add8ee7d-5fc7-451e-b06e-a82b2276cf62&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-12-13T03%3A45%3A55Z&ske=2026-12-14T03%3A45%3A55Z&sks=b&skv=2026-06-06&sig=wZLEoubOj04ZbWctsclPR/pOmYv8bQ/OxLpNMZDzu0U%3D"
+        run: |
+          python3 - <<'PY'
+          import os,urllib.request,hashlib,zipfile,pathlib,shutil
+          p=pathlib.Path('verified-artifact.zip')
+          with urllib.request.urlopen(os.environ['PACKAGE_SOURCE'],timeout=180) as r,p.open('wb') as f:
+            while block:=r.read(1024*1024):f.write(block)
+          assert p.stat().st_size==240659202
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='db1e0ce8a3e01cf1d3a2bce454c684f51635a53b11f5f1cac632358764426673'
+          with zipfile.ZipFile(p) as z:
+            assert z.testzip() is None
+            assert set(z.namelist())=={'FahamPesaSetup.exe','FahamPesaSetup.exe.sha256'}
+            exe=z.read('FahamPesaSetup.exe')
+            assert len(exe)==243259392 and exe[:2]==b'MZ'
+            assert hashlib.sha256(exe).hexdigest()=='aca5b8e79ec308d57ff3351eea7330b7a68437be4b56d1e1aff358d11b4e4472'
+            pathlib.Path('FahamPesaSetup.exe').write_bytes(exe)
+          pathlib.Path('SHA256SUMS.txt').write_text('aca5b8e79ec308d57ff3351eea7330b7a68437be4b56d1e1aff358d11b4e4472  FahamPesaSetup.exe\n')
+          shutil.copyfile('public/downloads/FahamPesa-Windows-Setup-Guide.txt','FahamPesa-Windows-Setup-Guide.txt')
+          pathlib.Path('RELEASE-NOTES.md').write_text("General Windows cashier installer with dedicated waiter bill printing. Sign in with your restaurant owner account. One active branch per account. In Open Orders or Kitchen, tap Print bill to print an UNPAID customer bill with prices and amount due. Payment records are unchanged. The cashier retains payment receipt printing and reprinting. Configure the separate waiter Ethernet printer during setup. This release is unsigned and does not automatically upgrade existing installations.\n\nVerified source: 6c2ee505fdb5940cf0a5806b5fd840efc7e5daf1. Both jobs in Windows release workflow 49070739016 passed. 954 regression tests passed with one platform skip, plus 55 real PostgreSQL workflow tests including authenticated browser acceptance. Real Windows guided setup, offline ESC/POS TCP delivery, duplicate suppression after repeated taps and print-task restart, database/process restart and cloud recovery passed. Physical POS/printer and power-restart acceptance remains required.\n")
+          print('Verified exact tested EXE and SHA-256.')
+          PY
+      - name: Publish immutable installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create windows-setup-6c2ee505 --repo AdinSagar/Web-App --target 4e370d152c630d2810e9c45d13121d70a39ece46 --title "FahamPesa Windows Setup 6c2ee505" --notes-file RELEASE-NOTES.md FahamPesaSetup.exe SHA256SUMS.txt FahamPesa-Windows-Setup-Guide.txt
