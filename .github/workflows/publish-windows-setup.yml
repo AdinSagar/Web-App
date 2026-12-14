@@ -1,0 +1,37 @@
+name: Publish verified unified restaurant installer
+on:
+  push:
+    branches: [codex/windows-setup-f4d183e1]
+    paths: [.github/workflows/publish-windows-setup.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify tested Windows artifact
+        env:
+          PACKAGE_SOURCE: "https://sdmntprcentralus.oaiusercontent.com/files/00000000-ceac-81f5-9976-b42df9d3f57b/raw?se=2026-12-14T23%3A55%3A22Z&sp=r&sv=2026-06-06&sr=b&scid=353c6aaa-816f-4c6f-b929-e64c13e69d7f&skoid=add8ee7d-5fc7-451e-b06e-a82b2276cf62&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-12-14T22%3A21%3A02Z&ske=2026-12-15T22%3A21%3A02Z&sks=b&skv=2026-06-06&sig=rE44o%2Bb/FZlShDyIqxAeZhPHTCeg6zu3%2Bg%2BF%2B5O0zq4%3D"
+        run: |
+          python3 - <<'PY'
+          import os,urllib.request,hashlib,zipfile,pathlib
+          p=pathlib.Path('verified-artifact.zip')
+          with urllib.request.urlopen(os.environ['PACKAGE_SOURCE'],timeout=180) as r,p.open('wb') as f:
+            while block:=r.read(1024*1024):f.write(block)
+          assert p.stat().st_size==240719764
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='c35c731d36724a22b79aef113401ccadd1463b3544e032593e9bee5d6fd83635'
+          with zipfile.ZipFile(p) as z:
+            assert z.testzip() is None
+            assert set(z.namelist())=={'FahamPesaSetup.exe','FahamPesaSetup.exe.sha256'}
+            exe=z.read('FahamPesaSetup.exe')
+            assert len(exe)==243322880 and exe[:2]==b'MZ'
+            assert hashlib.sha256(exe).hexdigest()=='2967878828a29f1b25960b7188e5ad1bac30f00235acf94bbe2f9c28d8bb6436'
+            pathlib.Path('FahamPesaSetup.exe').write_bytes(exe)
+          pathlib.Path('SHA256SUMS.txt').write_text('2967878828a29f1b25960b7188e5ad1bac30f00235acf94bbe2f9c28d8bb6436  FahamPesaSetup.exe\n')
+          pathlib.Path('RELEASE-NOTES.md').write_text("One Windows application for the main cashier and connected restaurant terminals. Choose main cashier setup or connect to the existing cashier during installation, then use owner-managed staff roles. Adds direct Add Staff access, role and PIN setup, safe retry without duplicate employees, and Chef role support. Includes visible setup progress, bounded connection checks, secure certificate-code pairing, immediate Print Receipt on full and partial payments, reduced repeated menu reads, and background post-payment synchronization. Existing cancellation approvals, print queues and offline LAN operation remain enforced. Automated PostgreSQL, browser, native Windows upgrade, fresh guided setup and cloud recovery checks passed for source f4d183e13240d078e7af6f15ddd10937719a91ca. Physical Windows 10 and printer acceptance remains required. The installer is unsigned.\n")
+          PY
+      - name: Publish immutable installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create windows-setup-f4d183e1 --repo AdinSagar/Web-App --target "$GITHUB_SHA" --title "FahamPesa Windows Setup f4d183e1" --notes-file RELEASE-NOTES.md FahamPesaSetup.exe SHA256SUMS.txt public/downloads/FahamPesa-Windows-Setup-Guide.txt
