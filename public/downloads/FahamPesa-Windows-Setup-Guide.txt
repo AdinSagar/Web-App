@@ -67,8 +67,24 @@ proof of paper output.
 RECOVERY
 If setup stops, reopen the same installer on the same cashier with the same account and
 network address. Do not delete the FahamPesa folders or database. Existing installations
-from another release, another cashier or multiple active branches need a supported migration.
+from the previous supported release are upgraded by this installer. Another cashier or multiple active branches require a supported migration.
 Backups are stored on the cashier under C:\ProgramData\FahamPesa\Backups. Keep an additional
 protected copy on separate storage and rehearse restoration before live use.
 Changing the cashier IP or replacing its machine requires reconnecting waiter terminals.
 Contact FahamPesa support before moving a live installation or changing its local TLS identity.
+
+
+UPDATE AN EXISTING CASHIER
+1. Finish service, close every FahamPesa sales screen and keep the cashier powered on.
+2. Download this installer from the installation page and open it on the existing cashier.
+3. Approve the update prompt. The update backs up the database and print journal, preserves printer settings and installs the approval controls.
+4. Wait for completion, then reopen FahamPesa on the cashier and waiter terminals.
+5. If interrupted, rerun the same installer. Do not delete data or install an older version.
+
+CANCELLATION APPROVAL
+Cashiers collect payments and print receipts. Cashiers and waiters request cancellations.
+Every request requires a reason. Items stay active until an authorized approver enters a PIN.
+The owner configures approval PINs in Settings. Managers need cancellation approval permission.
+An approved cancellation records the requester, approver, reason, time and original items.
+Previously submitted items produce a separate kitchen cancellation ticket.
+The same controls apply on the local network during internet outages.

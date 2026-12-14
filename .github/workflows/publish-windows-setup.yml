@@ -1,0 +1,37 @@
+name: Publish verified cancellation installer
+on:
+  push:
+    branches: [codex/windows-setup-aa65a82e]
+    paths: [.github/workflows/publish-windows-setup.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify tested Windows artifact
+        env:
+          PACKAGE_SOURCE: "https://sdmntprcentralus.oaiusercontent.com/files/00000000-856c-81f5-bd8c-b961938d77cb/raw?se=2026-12-14T08%3A35%3A28Z&sp=r&sv=2026-06-06&sr=b&scid=ad29cb34-3e10-4590-ac16-ff786c215b76&skoid=add8ee7d-5fc7-451e-b06e-a82b2276cf62&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-12-14T02%3A43%3A55Z&ske=2026-12-15T02%3A43%3A55Z&sks=b&skv=2026-06-06&sig=VkYuwF4lr6FJbUQgm6biMKc%2Bh2VL9fIkL9zLG9oRtRs%3D"
+        run: |
+          python3 - <<'PY'
+          import os,urllib.request,hashlib,zipfile,pathlib
+          p=pathlib.Path('verified-artifact.zip')
+          with urllib.request.urlopen(os.environ['PACKAGE_SOURCE'],timeout=180) as r,p.open('wb') as f:
+            while block:=r.read(1024*1024):f.write(block)
+          assert p.stat().st_size==240699396
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='6104bb572276ae951bb8b9922071524240af10864c2e6107440faeed4ce1baff'
+          with zipfile.ZipFile(p) as z:
+            assert z.testzip() is None
+            assert set(z.namelist())=={'FahamPesaSetup.exe','FahamPesaSetup.exe.sha256'}
+            exe=z.read('FahamPesaSetup.exe')
+            assert len(exe)==243303936 and exe[:2]==b'MZ'
+            assert hashlib.sha256(exe).hexdigest()=='f4df11428e10000b122c35fc422f72f10bd2b3af1bcb975ae37615a000d59416'
+            pathlib.Path('FahamPesaSetup.exe').write_bytes(exe)
+          pathlib.Path('SHA256SUMS.txt').write_text('f4df11428e10000b122c35fc422f72f10bd2b3af1bcb975ae37615a000d59416  FahamPesaSetup.exe\n')
+          pathlib.Path('RELEASE-NOTES.md').write_text('Cashiers retain payments and receipt printing. Waiters and cashiers request cancellations with reasons. Authorized managers and owners approve with a secure PIN. Audit history and kitchen cancellation tickets apply online and offline. Includes guided fresh setup and supported existing cashier upgrades with backups. Verified source aa65a82ed6e5a0b07c4c81a76fa2bfe714a211d0. All three jobs passed in workflow 49243754338, covering real PostgreSQL, browser workflow, Windows fresh setup, existing cashier upgrade, and cloud recovery. Physical printer and power restart acceptance remains required. Installer is unsigned.\n')
+          PY
+      - name: Publish immutable installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create windows-setup-aa65a82e --repo AdinSagar/Web-App --target "$GITHUB_SHA" --title "FahamPesa Windows Setup aa65a82e" --notes-file RELEASE-NOTES.md FahamPesaSetup.exe SHA256SUMS.txt public/downloads/FahamPesa-Windows-Setup-Guide.txt
