@@ -104,7 +104,7 @@ export function DownloadModal({ open, onOpenChange }: DownloadModalProps) {
                   onClick={handleWindowsDownload}
                   className="bg-[#004aad] text-white font-dm-sans font-semibold text-[16px] px-[24px] py-[10px] rounded-[12px] w-full hover:bg-[#003a8c] transition-colors"
                 >
-                  Download ZIP
+                  Download for Windows
                 </button>
               </div>
             </div>

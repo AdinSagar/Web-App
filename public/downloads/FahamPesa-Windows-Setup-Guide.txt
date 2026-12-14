@@ -112,3 +112,10 @@ for partial payments. Print Receipt uses the payment already saved. Do not colle
 payment again. Automatic receipt printing remains enabled. Confirm the CASHIER printer
 assignment in Settings. Check the paper before requesting a labelled copy if a print
 was already accepted or its outcome is uncertain.
+
+ADD STAFF AFTER UPDATING
+1. Owner/Admin opens Staff and selects Add Staff.
+2. Enter the employee name, select the branch and role, then set and confirm a private four digit PIN.
+3. Wait for the ready-to-sign-in confirmation. The employee selects their name and enters their PIN.
+4. If login setup is incomplete, finish Set PIN for the existing employee. Do not add the employee again.
+5. Reopen connected terminal screens after updating the main cashier. Existing pairing remains valid when its address and certificate remain unchanged.
