@@ -1,223 +1,52 @@
 'use client'
 
 import { useState } from 'react'
-import { Monitor, Download, Rocket, ShieldCheck, HelpCircle, CheckCircle2, ArrowRight } from 'lucide-react'
+import { Download, Monitor, ShieldCheck } from 'lucide-react'
 import { DownloadModal } from '@/components/DownloadModal'
 import Footer from '@/components/footer'
-import PageHeader from '@/components/PageHeader'
 import PublicHeader from '@/components/public-header'
 import { BUSINESS_INSTALL_URL } from '@/lib/business-app'
 
-const steps = [
-  {
-    number: 1,
-    icon: Monitor,
-    title: 'Open the Fahampesa installer',
-    description: 'Use the Install Fahampesa button below. It opens the current Fahampesa Business app on its secure app domain.',
-  },
-  {
-    number: 2,
-    icon: Download,
-    title: 'Click Install Fahampesa',
-    description: 'In Microsoft Edge or Google Chrome, click Install Fahampesa. If the button is not ready yet, wait a few seconds or use the browser menu and choose Install app.',
-  },
-  {
-    number: 3,
-    icon: ShieldCheck,
-    title: 'Approve the browser install',
-    description: 'Confirm the install prompt. Fahampesa is added to Windows as a standalone app and keeps its offline workspace on this computer.',
-  },
-  {
-    number: 4,
-    icon: Rocket,
-    title: 'Launch from Windows',
-    description: 'Open Fahampesa from the Start menu or taskbar. The first setup lets an owner connect the business, then staff can use their saved profile and PIN.',
-  },
-]
-
-const requirements = [
-  'Windows 10 or Windows 11',
-  'Microsoft Edge or Google Chrome',
-  'Internet connection for first setup and account verification',
-  'Browser storage enabled for offline business data',
-]
-
-const faqs = [
-  {
-    question: 'Is this the current Fahampesa Windows app?',
-    answer: 'Yes. The Windows install opens the current Fahampesa Business PWA, so the installed app stays aligned with the live Web and Windows release instead of using an old ZIP build.',
-  },
-  {
-    question: 'Does the installed app work offline?',
-    answer: 'Supported POS and business workflows use local browser storage and continue offline. Cloud updates sync again after the connection returns.',
-  },
-  {
-    question: 'Do I need a Microsoft Store account?',
-    answer: 'No. Fahampesa installs directly from Microsoft Edge or Google Chrome. A Microsoft Store account is not required.',
-  },
-  {
-    question: 'How do updates work?',
-    answer: 'The installed app checks the current Fahampesa web release. You do not need to download a new ZIP for normal updates.',
-  },
-  {
-    question: 'Can one computer remember more than one business?',
-    answer: 'Yes. Approved businesses can be remembered on the same computer. Staff choose the business, choose their name, and enter their PIN.',
-  },
-]
-
 export default function InstallationPage() {
   const [downloadModalOpen, setDownloadModalOpen] = useState(false)
-  const [openFaq, setOpenFaq] = useState<number | null>(0)
-
-  return (
-    <div className="min-h-screen bg-[#f8f8f9] font-dm-sans">
-      <DownloadModal open={downloadModalOpen} onOpenChange={setDownloadModalOpen} />
-      <PublicHeader onOpenDownload={() => setDownloadModalOpen(true)} />
-
-      <main>
-        <PageHeader title="Installation Guide" />
-
-        <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[100px] py-12 lg:py-16">
-          <div className="max-w-3xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 bg-[#E6F0FF] text-[#004AAD] px-4 py-2 rounded-full text-[14px] font-medium mb-6">
-              <Monitor className="w-4 h-4" />
-              Windows offline-ready app
-            </div>
-            <h2 className="text-[#001031] text-[28px] sm:text-[38px] font-semibold font-archivo leading-tight mb-4">
-              Install the current Fahampesa Business app
-            </h2>
-            <p className="text-[#64748b] text-[16px] sm:text-[18px] leading-relaxed mb-8">
-              Install directly from the Fahampesa app domain. No old ZIP, no Microsoft Store search,
-              and no separate legacy login system.
-            </p>
-            <a
-              href={BUSINESS_INSTALL_URL}
-              className="inline-flex items-center gap-2 bg-[#004AAD] hover:bg-[#003a8c] text-white px-7 py-3.5 rounded-[12px] text-[16px] font-semibold transition-colors"
-            >
-              <Download className="w-5 h-5" />
-              Install Fahampesa
-            </a>
-          </div>
-        </section>
-
-        <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[100px] pb-12 lg:pb-20">
-          <h3 className="text-[#001031] text-[24px] sm:text-[30px] font-semibold font-archivo text-center mb-12">
-            Install in 4 simple steps
-          </h3>
-          <div className="max-w-3xl mx-auto space-y-6">
-            {steps.map((step) => {
-              const Icon = step.icon
-              return (
-                <div key={step.number} className="bg-white border border-gray-100 rounded-[16px] p-6 sm:p-8 flex gap-5 items-start shadow-sm">
-                  <div className="flex-shrink-0 w-12 h-12 rounded-full bg-[#004AAD] text-white flex items-center justify-center text-[18px] font-semibold">
-                    {step.number}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 mb-2">
-                      <Icon className="w-5 h-5 text-[#004AAD]" />
-                      <h4 className="text-[#001031] text-[18px] sm:text-[20px] font-semibold">{step.title}</h4>
-                    </div>
-                    <p className="text-[#64748b] text-[15px] sm:text-[16px] leading-relaxed">{step.description}</p>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        </section>
-
-        <section className="bg-white border-y border-gray-100">
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[100px] py-12 lg:py-16">
-            <div className="max-w-3xl mx-auto">
-              <div className="flex items-center gap-3 mb-8">
-                <div className="w-10 h-10 rounded-[10px] bg-[#E6F0FF] flex items-center justify-center">
-                  <ShieldCheck className="w-5 h-5 text-[#004AAD]" />
-                </div>
-                <h3 className="text-[#001031] text-[24px] sm:text-[30px] font-semibold font-archivo">Requirements</h3>
-              </div>
-              <div className="grid sm:grid-cols-2 gap-4">
-                {requirements.map((req) => (
-                  <div key={req} className="flex items-start gap-3 bg-[#f8f8f9] rounded-[12px] p-4">
-                    <CheckCircle2 className="w-5 h-5 text-[#004AAD] flex-shrink-0 mt-0.5" />
-                    <span className="text-[#001031] text-[15px]">{req}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[100px] py-12 lg:py-20">
-          <div className="max-w-3xl mx-auto">
-            <h3 className="text-[#001031] text-[24px] sm:text-[30px] font-semibold font-archivo text-center mb-10">
-              First time setup
-            </h3>
-            <div className="grid gap-4">
-              {[
-                ['1', 'Owner account', 'Create or sign in to the owner account with email and password. New accounts verify email once.'],
-                ['2', 'Business setup', 'Choose the business type, branch, country, and business details. Kenya automatically uses KES.'],
-                ['3', 'Staff access', 'Create staff and set PINs. On remembered computers, staff choose their name and enter the PIN.'],
-                ['4', 'Start working', 'Open the correct POS or business workspace and continue working online or offline where supported.'],
-              ].map(([number, title, copy], index) => (
-                <div key={number} className="bg-white border border-gray-100 rounded-[16px] p-6 flex gap-4 items-start shadow-sm">
-                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-[#E6F0FF] flex items-center justify-center text-[14px] font-semibold text-[#004AAD]">{number}</div>
-                  <div>
-                    <h4 className="text-[#001031] text-[18px] font-semibold mb-2">{title}</h4>
-                    <p className="text-[#64748b] text-[15px] leading-relaxed">{copy}</p>
-                  </div>
-                  {index < 3 ? <ArrowRight className="hidden sm:block ml-auto w-4 h-4 text-[#94a3b8]" /> : null}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="bg-white border-y border-gray-100">
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[100px] py-12 lg:py-16">
-            <div className="max-w-3xl mx-auto">
-              <div className="flex items-center gap-3 mb-8">
-                <div className="w-10 h-10 rounded-[10px] bg-[#E6F0FF] flex items-center justify-center">
-                  <HelpCircle className="w-5 h-5 text-[#004AAD]" />
-                </div>
-                <h3 className="text-[#001031] text-[24px] sm:text-[30px] font-semibold font-archivo">Frequently Asked Questions</h3>
-              </div>
-              <div className="space-y-3">
-                {faqs.map((faq, i) => (
-                  <div key={faq.question} className="border border-gray-100 rounded-[12px] overflow-hidden">
-                    <button
-                      onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                      className="w-full flex items-center justify-between p-5 text-left hover:bg-[#f8f8f9] transition-colors"
-                    >
-                      <span className="text-[#001031] text-[15px] sm:text-[16px] font-medium pr-4">{faq.question}</span>
-                      <span className={`flex-shrink-0 w-6 h-6 rounded-full border border-[#004AAD] flex items-center justify-center text-[#004AAD] transition-transform ${openFaq === i ? 'rotate-45' : ''}`}>+</span>
-                    </button>
-                    {openFaq === i ? (
-                      <div className="px-5 pb-5">
-                        <p className="text-[#64748b] text-[15px] leading-relaxed">{faq.answer}</p>
-                      </div>
-                    ) : null}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[100px] py-12 lg:py-20">
-          <div className="max-w-3xl mx-auto text-center bg-[#001031] rounded-[24px] p-8 sm:p-12">
-            <h3 className="text-white text-[24px] sm:text-[30px] font-semibold font-archivo mb-4">Ready to install?</h3>
-            <p className="text-[#94a3b8] text-[16px] leading-relaxed mb-8">Open the current Fahampesa installer and add the app directly to Windows.</p>
-            <a
-              href={BUSINESS_INSTALL_URL}
-              className="inline-flex items-center gap-2 bg-[#004AAD] hover:bg-[#003a8c] text-white px-7 py-3.5 rounded-[12px] text-[16px] font-semibold transition-colors"
-            >
-              <Download className="w-5 h-5" />
-              Install Fahampesa
-            </a>
-          </div>
-        </section>
-      </main>
-
-      <Footer />
-    </div>
-  )
+  return <div className="min-h-screen bg-[#f8f8f9] font-dm-sans">
+    <DownloadModal open={downloadModalOpen} onOpenChange={setDownloadModalOpen} />
+    <PublicHeader onOpenDownload={() => setDownloadModalOpen(true)} />
+    <main id="main-content" className="max-w-4xl mx-auto px-5 pt-32 pb-12 sm:pb-20 text-[#001031]">
+      <section className="text-center">
+        <Monitor className="mx-auto mb-4 text-[#ff6b00]" size={36}/>
+        <p className="text-sm font-semibold tracking-wider mb-3">FAHAMPESA WINDOWS OFFLINE</p>
+        <h1 className="font-archivo text-3xl sm:text-5xl font-semibold mb-5">Your restaurant. Connected locally.</h1>
+        <p className="text-lg text-[#64748b] mb-7">One Windows installer for your cashier, waiters, managers and owner. Connect each terminal to the main cashier over the restaurant network.</p>
+        <a href={BUSINESS_INSTALL_URL} download className="inline-flex items-center gap-2 bg-[#ff6b00] hover:bg-[#e65f00] text-white px-7 py-4 rounded-xl font-semibold"><Download size={20}/>Download FahamPesa for Windows</a>
+        <p className="text-sm text-[#64748b] mt-4">Windows 10/11 x64 · 243.3 MB · Release fe894291 · December 14, 2026</p>
+        <p className="mt-3 text-sm">One installer for every terminal. Staff access follows their assigned roles.</p>
+      </section>
+      <section className="bg-white border border-gray-100 rounded-2xl p-6 sm:p-8 mt-10">
+        <h2 className="text-2xl font-semibold mb-5">Installation steps</h2><p className="mb-5"><a href="/downloads/FahamPesa-Windows-Setup-Guide.txt" download className="underline">Download the team setup guide</a></p>
+        <ol className="list-decimal pl-6 space-y-4 text-[#475569]">
+          <li>Connect the cashier, waiter terminal, kitchen printer and waiter bill printer to the same private network. Reserve the cashier, kitchen and waiter printer addresses in your router.</li>
+          <li>Download and open FahamPesaSetup.exe. Approve the Windows administrator prompt. On the first computer, choose Set up the main cashier. Required software is included.</li>
+          <li>Sign in with your restaurant owner account. Choose your cashier address, create a local owner password, enter the kitchen and waiter printer IPs and select the cashier receipt printer.</li>
+          <li>Click Install cashier. Keep the window open until setup finishes. Your existing restaurant records are imported.</li>
+          <li>On every other computer, run the same installer and choose Connect to existing cashier. Enter the address and 16 character code shown in the main cashier desktop folder, FahamPesa Waiter Setup, START-HERE.txt.</li>
+          <li>Open the FahamPesa POS desktop shortcut. The owner assigns staff roles and PINs. Test all printers from Settings. From Open Orders or Kitchen, tap Print bill to print an UNPAID bill beside the waiter. After payment, use Print Receipt on the confirmation screen. Complete the equipment checks below before serving customers.</li>
+        </ol>
+        <p className="mt-6 text-sm text-[#64748b]">Initial sign-in needs internet and an existing owner account. This installer supports one active branch per account and one cashier host. Close previous sales screens during setup. Existing supported cashier installations receive an update with a database backup and preserved printer settings. This release is unsigned, so Windows might display a publisher warning.</p>
+      </section>
+      <section className="bg-white border border-gray-100 rounded-2xl p-6 sm:p-8 mt-6"><h2 className="text-2xl font-semibold mb-3">Secure cancellation approval</h2><p className="text-[#475569]">Cashiers collect payments and print receipts. Waiters and cashiers request cancellations with a reason. An authorized manager or owner enters an approval PIN before food items or orders are cancelled. Approved changes keep an audit history and send cancellation tickets to the kitchen for submitted items. These controls also work during internet outages.</p><h3 className="font-semibold mt-5 mb-2">Updating an existing cashier</h3><p className="text-[#475569]">Finish service and close all sales screens. Run this installer on the cashier, approve the update and wait for completion. Your orders, printer assignments and local identity are preserved. Reopen the cashier and waiter screens after the update.</p></section>
+      <section className="grid sm:grid-cols-2 gap-5 mt-6">
+        <article className="bg-white border border-gray-100 rounded-2xl p-6"><h2 className="text-xl font-semibold mb-3">During an internet outage</h2><p className="text-[#475569]">Supported restaurant orders and payments continue through the cashier computer over the local network. Synchronization resumes automatically when internet access returns. Keep the cashier computer and router powered on.</p></article>
+        <article className="bg-white border border-gray-100 rounded-2xl p-6"><h2 className="text-xl font-semibold mb-3">Equipment requirements</h2><p className="text-[#475569]">Windows 10/11 x64, 4 to 8 GB RAM, 128 GB SSD, administrator access for installation, a shared private network and 80mm ESC/POS USB or Ethernet printers. Exact printer models require physical acceptance.</p></article>
+      </section>
+      <section className="bg-[#001031] text-white rounded-2xl p-6 sm:p-8 mt-6">
+        <h2 className="text-xl font-semibold flex items-center gap-2 mb-3"><ShieldCheck size={22}/>Verify your download</h2>
+        <p className="text-sm text-slate-300 mb-3">The downloaded EXE must match this SHA-256 checksum. The installer verifies its bundled files automatically.</p>
+        <code className="block break-all text-xs sm:text-sm">302cffca152497fb518cd81d44b96d683c72502420cb18e3333c5e20604b804f</code>
+        <a href="/downloads/SHA256SUMS.txt" className="inline-block underline mt-4">Download checksum</a>
+        <p className="text-sm text-slate-300 mt-4">Before service, test a new order, additional items, a cancellation, partial and final payments, printer disconnection, internet loss and a Windows restart on your actual equipment. Keep the cashier and router powered on. Reinstalling never authorizes deleting existing sales.</p>
+      </section>
+    </main>
+    <Footer />
+  </div>
 }

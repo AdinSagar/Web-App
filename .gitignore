@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Checksum-verified release materialized by the build
+/public/downloads/*.zip
+/public/downloads/*.tmp
+/public/downloads/SHA256SUMS.txt
