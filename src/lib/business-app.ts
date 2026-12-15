@@ -3,4 +3,4 @@ const BUSINESS_APP_ORIGIN =
 
 export const BUSINESS_LOGIN_URL = `${BUSINESS_APP_ORIGIN}/?intent=login`
 export const BUSINESS_SIGNUP_URL = `${BUSINESS_APP_ORIGIN}/?intent=signup`
-export const BUSINESS_INSTALL_URL = '/downloads/FahamPesaSetup-26679426.exe'
+export const BUSINESS_INSTALL_URL = '/downloads/FahamPesaSetup-1b10031d.exe'
