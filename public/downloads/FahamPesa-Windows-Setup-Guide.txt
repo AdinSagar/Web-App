@@ -60,6 +60,20 @@ manager or owner permissions. Do not create a second main cashier for the same r
 The earlier Connect-FahamPesa.exe folder method remains supported.
 The chef needs only the kitchen printer, with no additional computer.
 
+REPAIR A CHANGED CASHIER ADDRESS
+1. Close every FahamPesa sales screen. Leave the cashier connected to the restaurant network.
+2. Run this installer on the existing main cashier and choose Repair cashier connection.
+3. Select the detected restaurant network and select Repair cashier connection. Wait for the verified address and code.
+4. Run the installer again on the cashier, choose Update application, and wait for completion.
+5. On each waiter, run the same installer, choose Connect to existing cashier, and enter the address and code from the repaired cashier.
+6. Open the FahamPesa POS desktop shortcut on each terminal. Test an order and bill before service.
+No router password, USB copy or PowerShell commands are required for this repair.
+Saved server orders, staff accounts, printer assignments and print history are preserved.
+The repair uses Windows' current valid network address. It does not change Windows IP or DNS settings.
+Drafts cached in a browser at an old address are not migrated or erased. Preserve them for support.
+Future DHCP address changes require another repair and waiter reconnection. For a stable address,
+ask the restaurant network administrator to reserve the cashier address when router access is available.
+
 IF CONNECTION STOPS
 Setup shows progress during file verification and extraction. Each connection check has
 an eight second deadline. On failure, check the main cashier is running, both computers
@@ -82,8 +96,10 @@ WAITER BILL PRINTING
 Place a separate 80mm ESC/POS Ethernet printer beside the waiter POS and connect it to
 the same router. During cashier setup, enter its reserved IP in Waiter bill printer IP.
 In printer settings its role is WAITER and local destination is waiter.
-Tap Print bill once from Open Orders or Kitchen. Hand the UNPAID customer bill to the
+Tap Print Bill beside Send to Kitchen on Current Order. Open Orders and Kitchen also support it.
+Hand the UNPAID customer bill to the
 guest to take to the cashier. It includes order/table details, prices and amount due.
+The bill says Pay by M-Pesa at the cashier and Payment is not yet confirmed.
 Printing does not record a payment. Existing partial payments reduce the printed balance.
 The cashier records payment and retains payment receipt printing and reprinting.
 Kitchen cooking tickets remain separate and contain no prices.
@@ -114,7 +130,7 @@ Contact FahamPesa support before moving a live installation or changing its loca
 UPDATE AN EXISTING CASHIER
 1. Finish service, close every FahamPesa sales screen and keep the cashier powered on.
 2. Download this installer from the installation page and open it on the existing cashier.
-3. Approve the update prompt. The update backs up the database and print journal, preserves printer settings and installs the latest restaurant features.
+3. Choose Update application and approve the update prompt. The update backs up the database and print journal, preserves printer settings and installs the latest restaurant features.
 4. Wait for completion, then reopen FahamPesa on the cashier and waiter terminals.
 5. If interrupted, rerun the same installer. Do not delete data or install an older version.
 
