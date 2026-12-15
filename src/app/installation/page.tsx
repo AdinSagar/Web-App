@@ -19,8 +19,9 @@ export default function InstallationPage() {
         <h1 className="font-archivo text-3xl sm:text-5xl font-semibold mb-5">Your restaurant. Connected locally.</h1>
         <p className="text-lg text-[#64748b] mb-7">One Windows installer for your cashier, waiters, managers and owner. Connect each terminal to the main cashier over the restaurant network.</p>
         <a href={BUSINESS_INSTALL_URL} download className="inline-flex items-center gap-2 bg-[#ff6b00] hover:bg-[#e65f00] text-white px-7 py-4 rounded-xl font-semibold"><Download size={20}/>Download FahamPesa for Windows</a>
-        <p className="text-sm text-[#64748b] mt-4">Windows 10/11 x64 · 243.3 MB · Release 1b10031d · December 14, 2026</p>
+        <p className="text-sm text-[#64748b] mt-4">Windows 10/11 x64 · 243.3 MB · Release 0bf1de16 · December 15, 2026</p>
         <p className="mt-3 text-sm">Existing print jobs no longer block setup. They are preserved for review in Settings, Printers. Unfinished old jobs do not print automatically.</p>
+        <p className="mt-3 text-sm">Previous setup stopped during database initialization? Close the old setup and run this replacement. It safely recovers an empty failed setup while preserving your saved account details. No PowerShell commands or folder deletion are needed.</p>
       </section>
       <section className="bg-white border border-gray-100 rounded-2xl p-6 sm:p-8 mt-10">
         <h2 className="text-2xl font-semibold mb-5">Installation steps</h2><p className="mb-5"><a href="/downloads/FahamPesa-Windows-Setup-Guide.txt" download className="underline">Download the team setup guide</a></p>
@@ -42,7 +43,7 @@ export default function InstallationPage() {
       <section className="bg-[#001031] text-white rounded-2xl p-6 sm:p-8 mt-6">
         <h2 className="text-xl font-semibold flex items-center gap-2 mb-3"><ShieldCheck size={22}/>Verify your download</h2>
         <p className="text-sm text-slate-300 mb-3">The downloaded EXE must match this SHA-256 checksum. The installer verifies its bundled files automatically.</p>
-        <code className="block break-all text-xs sm:text-sm">8d288331718b51e638d8e7abd79dd5e4eb0b24986301ec9d778d0d7be197311e</code>
+        <code className="block break-all text-xs sm:text-sm">42b562ca733aed3c1ded3824f098d35da4be345b607398fd4419ba098b02695d</code>
         <a href="/downloads/SHA256SUMS.txt" className="inline-block underline mt-4">Download checksum</a>
         <p className="text-sm text-slate-300 mt-4">Before service, test a new order, additional items, a cancellation, partial and final payments, printer disconnection, internet loss and a Windows restart on your actual equipment. Keep the cashier and router powered on. Reinstalling never authorizes deleting existing sales.</p>
       </section>

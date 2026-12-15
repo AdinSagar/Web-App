@@ -1,7 +1,7 @@
 name: Restaurant download release checks
 on:
   push:
-    branches: [codex/terminal-download-1b10031d]
+    branches: [codex/terminal-download-0bf1de16]
   workflow_dispatch:
 permissions:
   contents: read
