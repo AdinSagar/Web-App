@@ -1,0 +1,37 @@
+name: Publish verified unified restaurant installer
+on:
+  push:
+    branches: [codex/windows-setup-26679426]
+    paths: [.github/workflows/publish-windows-setup.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify tested Windows artifact
+        env:
+          PACKAGE_SOURCE: "https://sdmntprcentralus.oaiusercontent.com/files/00000000-554c-81f5-85ca-c5dde99b44e7/raw?se=2026-12-15T03%3A05%3A16Z&sp=r&sv=2026-06-06&sr=b&scid=f7e4912d-88b4-412c-ae89-5a33c9d0d315&skoid=add8ee7d-5fc7-451e-b06e-a82b2276cf62&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-12-14T22%3A16%3A25Z&ske=2026-12-15T22%3A16%3A25Z&sks=b&skv=2026-06-06&sig=9O9Ac8Qf9FMS/N57jAOg6WCw/LPxVyHxZnnFfLiU9Qw%3D"
+        run: |
+          python3 - <<'PY'
+          import os,urllib.request,hashlib,zipfile,pathlib
+          p=pathlib.Path('verified-artifact.zip')
+          with urllib.request.urlopen(os.environ['PACKAGE_SOURCE'],timeout=180) as r,p.open('wb') as f:
+            while block:=r.read(1024*1024):f.write(block)
+          assert p.stat().st_size==240721889
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='fa7a5c301d02542996ef28c916fc9abad5559de08a576eea2fc010b078e02ab9'
+          with zipfile.ZipFile(p) as z:
+            assert z.testzip() is None
+            assert set(z.namelist())=={'FahamPesaSetup.exe','FahamPesaSetup.exe.sha256'}
+            exe=z.read('FahamPesaSetup.exe')
+            assert len(exe)==243326464 and exe[:2]==b'MZ'
+            assert hashlib.sha256(exe).hexdigest()=='c30c9d0a65df7e52b13f444e69a3cf6a47809561e42f69237d44ad905553014e'
+            pathlib.Path('FahamPesaSetup.exe').write_bytes(exe)
+          pathlib.Path('SHA256SUMS.txt').write_text('c30c9d0a65df7e52b13f444e69a3cf6a47809561e42f69237d44ad905553014e  FahamPesaSetup.exe\n')
+          pathlib.Path('RELEASE-NOTES.md').write_text("Owner email and password setup with automatic cashier address detection and optional printer settings. The verified owner password provides offline owner access on new installations. Owners add staff from Staff after installation. Managers approve cancellations with their existing four digit staff PIN, with role and branch checks, shared lockouts and reset support. Existing cashier upgrades preserve records, printer configuration and local owner access. Fresh Windows setup, interrupted setup recovery, native upgrade, staff creation, cancellation approval, offline operation and cloud recovery tests passed for source 2667942640c0dc3357626105a3ba65242fe14ed4. Physical printer acceptance remains required. Installer is unsigned.\n")
+          PY
+      - name: Publish immutable installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create windows-setup-26679426 --repo AdinSagar/Web-App --target "$GITHUB_SHA" --title "FahamPesa Windows Setup 26679426" --notes-file RELEASE-NOTES.md FahamPesaSetup.exe SHA256SUMS.txt public/downloads/FahamPesa-Windows-Setup-Guide.txt

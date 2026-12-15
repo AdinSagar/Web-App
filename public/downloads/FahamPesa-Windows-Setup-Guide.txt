@@ -9,27 +9,36 @@ Supported setup: one active branch, one cashier host, waiter terminals and dedic
 BEFORE INSTALLING
 1. Use Windows 10/11 x64 on the cashier and waiter computers.
 2. Connect the cashier, waiter POS, kitchen printer and waiter bill printer to the same router.
-3. Reserve the cashier, kitchen printer and waiter printer IP addresses in the router.
-4. Set the Windows restaurant network to Private.
-5. Install the receipt printer's Windows driver and print its Windows test page.
-6. Close previous FahamPesa sales screens. Keep existing data and backups.
-7. Connect to the internet for first sign-in and account import.
+3. Close previous FahamPesa sales screens. Keep existing data and backups.
+4. Connect to the internet for first owner sign-in and account import.
 
 INSTALL THE CASHIER
 1. Download and open FahamPesaSetup.exe. Approve the administrator prompt.
    This release is unsigned. Windows might show an unknown-publisher warning.
    For a verified FahamPesa download, use More info > Run anyway if SmartScreen offers it.
    Managed computers might require their Windows administrator to approve installation.
-2. Choose Set up the main cashier. Sign in with the restaurant owner email and password.
-3. Select the reserved cashier network address.
-4. Create a local owner password of 12 to 128 characters. Store it securely.
-5. Enter the separate kitchen and waiter printer IPv4 addresses. ESC/POS LAN printing uses port 9100.
-6. Select the installed cashier receipt printer.
-7. Confirm the network address and closed sales screens, then click Install cashier.
-8. Leave the window open until setup finishes. Open the FahamPesa POS desktop shortcut.
+2. Choose Set up the main cashier.
+3. Enter the restaurant owner's website email and password. Select Continue.
+4. Confirm this is the main cashier on your restaurant network, then select Install FahamPesa.
+   The address is detected automatically. Printer and connection options are optional.
+5. Wait for setup to finish. Open the FahamPesa POS desktop shortcut and choose Owner access.
+   Use the same owner password entered during installation. It also works without internet.
+6. Open Staff > Add Staff. Enter the name, choose Cashier, Waiter, Manager or Chef,
+   and set a private four digit PIN. Wait for confirmation before the employee signs in.
+   Grant cancellation approval permission only to authorized managers.
+7. Connect printers and other terminals before service using the instructions below.
+
+OWNER ACCESS AFTER UPGRADING
+Existing installations keep their existing local owner password and records.
+The simpler owner-password setup applies to fresh installations. A later website password
+change does not automatically change the offline password on an existing cashier.
+Do not reinstall or delete records to change credentials.
+
 
 CONNECT OTHER COMPUTERS
 1. Keep the main cashier powered on and connected to the same private network.
+   Reserve its detected address in the router before connecting other computers.
+   Reserve LAN printer addresses too. Install USB printer drivers and test printing.
 2. On the cashier desktop, open FahamPesa Waiter Setup > START-HERE.txt.
    Read its cashier HTTPS address and 16 character connection code.
 3. Download and open the same FahamPesaSetup.exe on the waiter, manager or extra cashier computer.
@@ -101,7 +110,9 @@ UPDATE AN EXISTING CASHIER
 CANCELLATION APPROVAL
 Cashiers collect payments and print receipts. Cashiers and waiters request cancellations.
 Every request requires a reason. Items stay active until an authorized approver enters a PIN.
-The owner configures approval PINs in Settings. Managers need cancellation approval permission.
+Managers use the same four digit PIN set under Staff. No separate manager approval PIN is required.
+Managers must be active, assigned to the branch and have cancellation approval permission.
+Owners retain their own approval PIN under Settings > Account / Session.
 An approved cancellation records the requester, approver, reason, time and original items.
 Previously submitted items produce a separate kitchen cancellation ticket.
 The same controls apply on the local network during internet outages.
@@ -120,5 +131,8 @@ ADD STAFF AFTER UPDATING
 4. If login setup is incomplete, finish Set PIN for the existing employee. Do not add the employee again.
 5. Reopen connected terminal screens after updating the main cashier. Existing pairing remains valid when its address and certificate remain unchanged.
 
-FOUR DIGIT CANCELLATION APPROVAL
-After updating, the owner opens Settings > Account / Session > Cancellation approval PINs, chooses the approver and saves a new four digit approval PIN. Replace any older six to twelve digit approval PIN. Staff login PINs remain managed under Staff. Only owners and managers with cancellation approval permission approve requests. Five incorrect attempts lock approval for fifteen minutes.
+CANCELLATION TROUBLESHOOTING
+Update the main cashier with this installer, then close and reopen all connected POS screens.
+Select the approving manager and enter their Staff PIN, including leading zeroes.
+If forgotten or locked, the owner resets the PIN under Staff. Five incorrect attempts
+temporarily lock the staff account for fifteen minutes. Cashiers cannot approve cancellations.
