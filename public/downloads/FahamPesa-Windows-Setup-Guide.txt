@@ -12,6 +12,14 @@ BEFORE INSTALLING
 3. Close previous FahamPesa sales screens. Keep existing data and backups.
 4. Connect to the internet for first owner sign-in and account import.
 
+RECOVER A FAILED DATABASE SETUP
+If the previous installer stopped with "The current directory is invalid", close
+its setup window and run this replacement installer. Sign in with the same owner
+account and select Install FahamPesa. Setup checks the saved attempt and recovers
+an empty database folder automatically. It preserves the previous setup details
+and private database password. Existing databases and sales are not erased.
+No PowerShell commands, folder deletion or separate PostgreSQL installation are needed.
+
 INSTALL THE CASHIER
 1. Download and open FahamPesaSetup.exe. Approve the administrator prompt.
    This release is unsigned. Windows might show an unknown-publisher warning.
