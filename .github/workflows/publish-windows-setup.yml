@@ -1,0 +1,37 @@
+name: Publish verified unified restaurant installer
+on:
+  push:
+    branches: [codex/windows-setup-1b10031d]
+    paths: [.github/workflows/publish-windows-setup.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify tested Windows artifact
+        env:
+          PACKAGE_SOURCE: "https://sdmntprcentralus.oaiusercontent.com/files/00000000-45c4-81f5-b7fe-0685645d841b/raw?se=2026-12-15T03%3A58%3A58Z&sp=r&sv=2026-06-06&sr=b&scid=f2d744b4-328b-4a0c-a713-01b9ecd20a82&skoid=add8ee7d-5fc7-451e-b06e-a82b2276cf62&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-12-15T03%3A11%3A41Z&ske=2026-12-16T03%3A11%3A41Z&sks=b&skv=2026-06-06&sig=hZKG8CJOKvG8lVpeP6E%2Bp%2B8Lq3mbeVWoB%2BkOzrpj64w%3D"
+        run: |
+          python3 - <<'PY'
+          import os,urllib.request,hashlib,zipfile,pathlib
+          p=pathlib.Path('verified-artifact.zip')
+          with urllib.request.urlopen(os.environ['PACKAGE_SOURCE'],timeout=180) as r,p.open('wb') as f:
+            while block:=r.read(1024*1024):f.write(block)
+          assert p.stat().st_size==240722766
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='9283855b590fe31c9df60f4b30b0ad3a512e8cffd97f5bb8de096fce8a3e027b'
+          with zipfile.ZipFile(p) as z:
+            assert z.testzip() is None
+            assert set(z.namelist())=={'FahamPesaSetup.exe','FahamPesaSetup.exe.sha256'}
+            exe=z.read('FahamPesaSetup.exe')
+            assert len(exe)==243329024 and exe[:2]==b'MZ'
+            assert hashlib.sha256(exe).hexdigest()=='8d288331718b51e638d8e7abd79dd5e4eb0b24986301ec9d778d0d7be197311e'
+            pathlib.Path('FahamPesaSetup.exe').write_bytes(exe)
+          pathlib.Path('SHA256SUMS.txt').write_text('8d288331718b51e638d8e7abd79dd5e4eb0b24986301ec9d778d0d7be197311e  FahamPesaSetup.exe\n')
+          pathlib.Path('RELEASE-NOTES.md').write_text("Cashier setup now preserves existing print jobs instead of blocking installation. Unfinished historical jobs remain held for owner review and do not print automatically. Print payloads, identities and audit history transfer in the encrypted account import. Older cloud print agents are fenced after transfer. Fresh Windows installation with a pending print job, interrupted setup recovery, offline printing, duplicate prevention, cloud catch-up and existing cashier upgrade checks passed for source 1b10031dc7eabe3d56d8a022c134b99512e6ede1. Owner email/password setup and shared manager Staff PIN approval remain included.\\n")
+          PY
+      - name: Publish immutable installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create windows-setup-1b10031d --repo AdinSagar/Web-App --target "$GITHUB_SHA" --title "FahamPesa Windows Setup 1b10031d" --notes-file RELEASE-NOTES.md FahamPesaSetup.exe SHA256SUMS.txt public/downloads/FahamPesa-Windows-Setup-Guide.txt

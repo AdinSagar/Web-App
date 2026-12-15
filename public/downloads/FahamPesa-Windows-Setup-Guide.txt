@@ -21,6 +21,9 @@ INSTALL THE CASHIER
 3. Enter the restaurant owner's website email and password. Select Continue.
 4. Confirm this is the main cashier on your restaurant network, then select Install FahamPesa.
    The address is detected automatically. Printer and connection options are optional.
+   Existing print jobs no longer block setup. They are transferred with their history.
+   Unfinished old jobs stay on hold. After setup, review them in Settings > Printers.
+   Check existing paper before requesting a labelled reprint. Do not delete sales or queues.
 5. Wait for setup to finish. Open the FahamPesa POS desktop shortcut and choose Owner access.
    Use the same owner password entered during installation. It also works without internet.
 6. Open Staff > Add Staff. Enter the name, choose Cashier, Waiter, Manager or Chef,
