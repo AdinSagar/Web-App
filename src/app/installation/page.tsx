@@ -19,7 +19,7 @@ export default function InstallationPage() {
         <h1 className="font-archivo text-3xl sm:text-5xl font-semibold mb-5">Your restaurant. Connected locally.</h1>
         <p className="text-lg text-[#64748b] mb-7">One Windows installer for your cashier, waiters, managers and owner. Connect each terminal to the main cashier over the restaurant network.</p>
         <a href={BUSINESS_INSTALL_URL} download className="inline-flex items-center gap-2 bg-[#ff6b00] hover:bg-[#e65f00] text-white px-7 py-4 rounded-xl font-semibold"><Download size={20}/>Download FahamPesa for Windows</a>
-        <p className="text-sm text-[#64748b] mt-4">Windows 10/11 x64 · 243.3 MB · Release f4d183e1 · December 14, 2026</p>
+        <p className="text-sm text-[#64748b] mt-4">Windows 10/11 x64 · 243.3 MB · Release 24575ca7 · December 14, 2026</p>
         <p className="mt-3 text-sm">One installer for every terminal. Staff access follows their assigned roles.</p>
       </section>
       <section className="bg-white border border-gray-100 rounded-2xl p-6 sm:p-8 mt-10">
@@ -42,7 +42,7 @@ export default function InstallationPage() {
       <section className="bg-[#001031] text-white rounded-2xl p-6 sm:p-8 mt-6">
         <h2 className="text-xl font-semibold flex items-center gap-2 mb-3"><ShieldCheck size={22}/>Verify your download</h2>
         <p className="text-sm text-slate-300 mb-3">The downloaded EXE must match this SHA-256 checksum. The installer verifies its bundled files automatically.</p>
-        <code className="block break-all text-xs sm:text-sm">2967878828a29f1b25960b7188e5ad1bac30f00235acf94bbe2f9c28d8bb6436</code>
+        <code className="block break-all text-xs sm:text-sm">e2a8d401f9845b41a272bf5080f6963058c7ebd2d60328d3da42820d426621c8</code>
         <a href="/downloads/SHA256SUMS.txt" className="inline-block underline mt-4">Download checksum</a>
         <p className="text-sm text-slate-300 mt-4">Before service, test a new order, additional items, a cancellation, partial and final payments, printer disconnection, internet loss and a Windows restart on your actual equipment. Keep the cashier and router powered on. Reinstalling never authorizes deleting existing sales.</p>
       </section>

@@ -119,3 +119,6 @@ ADD STAFF AFTER UPDATING
 3. Wait for the ready-to-sign-in confirmation. The employee selects their name and enters their PIN.
 4. If login setup is incomplete, finish Set PIN for the existing employee. Do not add the employee again.
 5. Reopen connected terminal screens after updating the main cashier. Existing pairing remains valid when its address and certificate remain unchanged.
+
+FOUR DIGIT CANCELLATION APPROVAL
+After updating, the owner opens Settings > Account / Session > Cancellation approval PINs, chooses the approver and saves a new four digit approval PIN. Replace any older six to twelve digit approval PIN. Staff login PINs remain managed under Staff. Only owners and managers with cancellation approval permission approve requests. Five incorrect attempts lock approval for fifteen minutes.
