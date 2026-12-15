@@ -1,0 +1,37 @@
+name: Publish verified unified restaurant installer
+on:
+  push:
+    branches: [codex/windows-setup-ff1983ec]
+    paths: [.github/workflows/publish-windows-setup.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify tested Windows artifact
+        env:
+          PACKAGE_SOURCE: "https://sdmntprcentralus.oaiusercontent.com/files/00000000-afdc-81f5-9e09-11725189dfae/raw?se=2026-12-15T09%3A07%3A32Z&sp=r&sv=2026-06-06&sr=b&scid=08fe2d4f-35aa-4ee3-96d6-f149ae86f432&skoid=add8ee7d-5fc7-451e-b06e-a82b2276cf62&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-12-15T03%3A03%3A54Z&ske=2026-12-16T03%3A03%3A54Z&sks=b&skv=2026-06-06&sig=6HxTFIfBzPa8bHThuncF%2BzhfUq9tqH6u9pSIN5ulgoU%3D"
+        run: |
+          python3 - <<'PY'
+          import os,urllib.request,hashlib,zipfile,pathlib
+          p=pathlib.Path('verified-artifact.zip')
+          with urllib.request.urlopen(os.environ['PACKAGE_SOURCE'],timeout=180) as r,p.open('wb') as f:
+            while block:=r.read(1024*1024):f.write(block)
+          assert p.stat().st_size==240731846
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='034276bf29711958ab7ff8f2de892dae0a4a1e41b5ece43cdfca3be010c223aa'
+          with zipfile.ZipFile(p) as z:
+            assert z.testzip() is None
+            assert set(z.namelist())=={'FahamPesaSetup.exe','FahamPesaSetup.exe.sha256'}
+            exe=z.read('FahamPesaSetup.exe')
+            assert len(exe)==243337216 and exe[:2]==b'MZ'
+            assert hashlib.sha256(exe).hexdigest()=='b88d0828683dd1344a8b252bddebce95825f2760929807f9ff565b163dbd5e8a'
+            pathlib.Path('FahamPesaSetup.exe').write_bytes(exe)
+          pathlib.Path('SHA256SUMS.txt').write_text('b88d0828683dd1344a8b252bddebce95825f2760929807f9ff565b163dbd5e8a  FahamPesaSetup.exe\n')
+          pathlib.Path('RELEASE-NOTES.md').write_text("Repairs a changed cashier IP address using the current valid restaurant network. Preserves saved server records, staff identity, printer assignments and print journal. Regenerates secure waiter pairing. Windows address repair, rollback, repeated repair, native waiter pairing, old cashier upgrade, new receipt delivery and duplicate suppression passed. Adds Print Bill on Current Order and UNPAID M-Pesa cashier wording. Run Repair cashier connection first when the address changed, then Update application; reconnect waiters using the displayed address and code. Future DHCP changes require another repair; old-origin browser drafts are not migrated. Physical customer hardware still needs a test. Source ff1983ec9888d50ede60dd6003d9d1a75bce79b0.\n")
+          PY
+      - name: Publish immutable installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create windows-setup-ff1983ec --repo AdinSagar/Web-App --target "$GITHUB_SHA" --title "FahamPesa Windows Setup ff1983ec" --notes-file RELEASE-NOTES.md FahamPesaSetup.exe SHA256SUMS.txt public/downloads/FahamPesa-Windows-Setup-Guide.txt
