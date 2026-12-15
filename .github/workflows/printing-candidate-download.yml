@@ -1,0 +1,21 @@
+name: Printing candidate download
+on:
+  push:
+    branches: [codex/windows-nativeprint-06186be9]
+permissions:
+  contents: write
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and publish the tested installer for physical acceptance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail --location --retry 3 'https://installer-transfer-06186be9-staging.up.railway.app/FahamPesaSetup.exe' -o FahamPesaSetup-06186be9.exe
+          printf '%s\n' '486e04134df795c8d331c0c13e894131e4c2254896af9564b40a256e94565101  FahamPesaSetup-06186be9.exe' > SHA256SUMS-06186be9.txt
+          sha256sum --check SHA256SUMS-06186be9.txt
+          gh release create windows-nativeprint-06186be9 FahamPesaSetup-06186be9.exe SHA256SUMS-06186be9.txt public/downloads/FahamPesa-Printing-Check-06186be9.txt --target "$GITHUB_SHA" --prerelease --title 'FahamPesa 2026.12.15.1 printing hardware acceptance' --notes-file docs/printing-06186be9.md
+          curl --fail --location --retry 3 'https://github.com/AdinSagar/Web-App/releases/download/windows-nativeprint-06186be9/FahamPesaSetup-06186be9.exe' -o verified-public.exe
+          test "$(sha256sum verified-public.exe | cut -d ' ' -f 1)" = '486e04134df795c8d331c0c13e894131e4c2254896af9564b40a256e94565101'

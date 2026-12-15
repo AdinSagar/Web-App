@@ -1,0 +1,38 @@
+FahamPesa Windows printing update
+Version: 2026.12.15.1, build 06186be9
+Installer: FahamPesaSetup-06186be9.exe
+SHA-256: 486e04134df795c8d331c0c13e894131e4c2254896af9564b40a256e94565101
+
+Physical printer acceptance is required before customer service.
+
+UPDATE THE EXISTING CASHIER
+Finish the current payment. Close FahamPesa sales screens on both computers.
+Open this installer on the existing cashier and choose Update application.
+Keep the cashier powered on until completion. Do not uninstall or create a second cashier.
+Reopen FahamPesa on the cashier and waiter.
+
+SELECT PRINTERS
+On the cashier, sign in as owner. Open Settings > Printers & Hardware > Automatic restaurant printing.
+Select the existing cashier print station.
+Select the USB Windows printer, or choose Network printer and enter the printer's own LAN address and port, normally 9100.
+Assign Kitchen tickets, Cashier receipts and Waiter customer bills. Save each assignment. Receipts and bills may share one printer.
+Run each Test print once. Confirm actual paper at the correct printer.
+
+PHYSICAL TEST CHECKLIST
+Record PASS or FAIL, tester, date, printer model and connection for every check.
+
+1. USB and LAN: verify each connection your restaurant will use. Confirm readable 80mm output and paper cut. The XPRINTER USB+LAN label does not confirm Wi-Fi or Bluetooth.
+2. Waiter sends one controlled order: one kitchen ticket prints automatically. Print its customer bill: check UNPAID, prices, amount due and M-Pesa instructions.
+3. Cashier takes payment once: one receipt prints automatically, showing the correct amount. Never take payment again to retry printing.
+4. Disconnect internet only, keeping the router and local devices powered. Repeat the order, bill and payment checks.
+5. Disconnect and reconnect the printer. Verify queued work recovers without duplicate paper. Test paper-out and refill. Inspect paper and the Windows queue before a labelled reprint.
+6. Restart Windows without internet. Confirm FahamPesa printing starts automatically, assignments remain saved, and a new order prints.
+7. On test equipment, perform a controlled power interruption. Confirm saved orders, payments and printer history remain intact. Inspect any UNKNOWN job before requesting a labelled copy.
+8. Confirm existing customer orders, staff, printer assignments and receipts remain accessible after the update.
+
+IF PRINTING FAILS
+Open Printer queue in FahamPesa Settings. Capture station status, printer role, job state and full error.
+For USB, try a Windows test page. A failed Windows test page needs driver, cable, paper or spooler attention.
+For LAN, use the printer address, not the cashier address. Keep all devices on the same local router.
+An accepted job means Windows or the connection accepted data. It does not prove paper printed.
+Do not erase the print journal, change the cashier address or reinstall to clear a print error.
