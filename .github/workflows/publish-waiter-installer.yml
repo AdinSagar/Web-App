@@ -1,0 +1,24 @@
+name: Publish verified waiter printer installer
+on:
+  push:
+    branches: [codex/publish-waiter-785d496a]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish the Windows tested installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail --location --retry 3 'https://waiter-installer-transfer-staging.up.railway.app/release.zip' -o release.zip
+          unzip -q release.zip -d verified
+          mv verified/FahamPesaSetup.exe 'FahamPesaSetup-785d496a.exe'
+          printf '%s\n' '9de80fc6f92f893793596b6c826ad76ad296a45c75da8fcaa27427b53af1a16e  FahamPesaSetup-785d496a.exe' > SHA256SUMS-785d496a.txt
+          sha256sum --check SHA256SUMS-785d496a.txt
+          gh release create windows-waiter-785d496a 'FahamPesaSetup-785d496a.exe' SHA256SUMS-785d496a.txt --target "$GITHUB_SHA" --title 'FahamPesa 2026.12.16.1 waiter printer fix' --notes-file docs/waiter-printer-785d496a.md
+          curl --fail --location --retry 3 'https://github.com/AdinSagar/Web-App/releases/download/windows-waiter-785d496a/FahamPesaSetup-785d496a.exe' -o public-verified.exe
+          printf '%s\n' '9de80fc6f92f893793596b6c826ad76ad296a45c75da8fcaa27427b53af1a16e  public-verified.exe' | sha256sum --check
+          stat --format='VERIFIED_INSTALLER_BYTES=%s' public-verified.exe
