@@ -6,6 +6,25 @@ The main cashier hosts the restaurant locally. Other terminals connect to it.
 The owner manages staff roles and permissions in Staff settings.
 Supported setup: one active branch, one cashier host, waiter terminals and dedicated printers.
 
+WAITER USB PRINTER FIX
+For a working cashier and a separate USB printer beside the waiter:
+1. Download this installer onto the WAITER computer only.
+2. Choose Connect to existing cashier. Setup reuses the trusted desktop connection.
+   If needed, enter the existing cashier address and connection code.
+3. Select the printer installed on this waiter computer.
+   Example from the customer equipment: Xprinter XP-D365B.
+4. Enter the local owner password once and choose Set up waiter printer.
+5. Open Settings and press Test waiter printer. Confirm paper comes from this printer.
+Cashier receipts, kitchen assignments, orders, staff and the cashier installation remain intact.
+Use receipt mode on printers supporting both labels and ESC/POS receipts.
+
+AFTER POWER RETURNS
+When Windows and the restaurant network are running, printing reconnects automatically.
+Staff reopen FahamPesa with their existing PINs. Owner sign-in is not required for normal recovery.
+Saved orders and printer history stay on disk. Check the paper before requesting a labelled
+reprint of an uncertain job. Do not enter an already saved payment again.
+Software does not switch the electricity, computer or router back on.
+
 BEFORE INSTALLING
 1. Use Windows 10/11 x64 on the cashier and waiter computers.
 2. Connect the cashier, waiter POS, kitchen printer and waiter bill printer to the same router.
@@ -105,8 +124,8 @@ The cashier records payment and retains payment receipt printing and reprinting.
 Kitchen cooking tickets remain separate and contain no prices.
 Repeated taps on the unchanged bill reuse its queued job. Check paper before requesting
 a labelled copy from printer settings if the outcome is uncertain.
-Use Ethernet for a printer beside the waiter. A USB-only printer needs a configured
-Windows print station and driver. Connecting USB to the waiter alone is insufficient.
+For USB beside the waiter, use the WAITER USB PRINTER FIX steps at the start of this guide.
+The existing installer now installs the local Windows print station on that computer.
 
 DAILY OPERATION
 Keep the cashier computer and router powered on during service. The local network must
@@ -163,3 +182,4 @@ Update the main cashier with this installer, then close and reopen all connected
 Select the approving manager and enter their Staff PIN, including leading zeroes.
 If forgotten or locked, the owner resets the PIN under Staff. Five incorrect attempts
 temporarily lock the staff account for fifteen minutes. Cashiers cannot approve cancellations.
+
