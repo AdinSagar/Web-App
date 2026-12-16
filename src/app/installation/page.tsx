@@ -51,7 +51,7 @@ export default function InstallationPage() {
       <section className="bg-[#001031] text-white rounded-2xl p-6 sm:p-8 mt-6">
         <h2 className="text-xl font-semibold flex items-center gap-2 mb-3"><ShieldCheck size={22}/>Verify your download</h2>
         <p className="text-sm text-slate-300 mb-3">The downloaded EXE must match this SHA-256 checksum. The installer verifies its bundled files automatically.</p>
-        <code className="block break-all text-xs sm:text-sm">9de80fc6f92f893793596b6c826ad76ad296a45c75da8fcaa27427b53af1a16e</code>
+        <code className="block break-all text-xs sm:text-sm">063092d94dea0dfc96a89ba45b312fdfca35a6350edc4df4e6a099d3adc0245d</code>
         <a href="/downloads/SHA256SUMS.txt" className="inline-block underline mt-4">Download checksum</a>
         <p className="text-sm text-slate-300 mt-4">Before service, test a new order, additional items, a cancellation, partial and final payments, printer disconnection, internet loss and a Windows restart on your actual equipment. Keep the cashier and router powered on. Reinstalling never authorizes deleting existing sales.</p>
       </section>
