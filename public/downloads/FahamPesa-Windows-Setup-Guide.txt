@@ -13,7 +13,9 @@ RECEIPT, CLEAR ORDER AND PERFORMANCE UPDATE
 3. Run the SAME installer on the WAITER computer. Choose Connect to existing cashier.
    Reuse its saved connection, select the existing Windows printer, and choose
    Set up waiter printer. Enter the local owner password when requested.
-4. Reopen FahamPesa on both computers. Owner saves the restaurant phone in
+4. Reopen FahamPesa on both computers. If the old screen remains, wait a few seconds,
+   close every FahamPesa window on that computer and open it again. Keep browser data.
+   Owner saves the restaurant phone in
    Settings > Business and the Paybill/Till and account instructions in Payment settings.
 5. Test a NEW unpaid waiter bill and a NEW paid cashier receipt. Check the paper.
    Previously saved documents keep their original details on reprint.
