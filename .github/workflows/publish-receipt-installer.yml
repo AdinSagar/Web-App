@@ -1,0 +1,24 @@
+name: Publish verified receipt and clear order installer
+on:
+  push:
+    branches: [codex/publish-receipt-6dc8cf5d]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish the Windows tested installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail --location --retry 3 'https://receipt-installer-transfer-staging.up.railway.app/release.zip' -o release.zip
+          unzip -q release.zip -d verified
+          mv verified/FahamPesaSetup.exe 'FahamPesaSetup-6dc8cf5d.exe'
+          printf '%s\n' '063092d94dea0dfc96a89ba45b312fdfca35a6350edc4df4e6a099d3adc0245d  FahamPesaSetup-6dc8cf5d.exe' > SHA256SUMS-6dc8cf5d.txt
+          sha256sum --check SHA256SUMS-6dc8cf5d.txt
+          gh release create windows-receipt-6dc8cf5d 'FahamPesaSetup-6dc8cf5d.exe' SHA256SUMS-6dc8cf5d.txt --target "$GITHUB_SHA" --title 'FahamPesa 2026.12.16.2 receipts and waiter PIN switching' --notes-file docs/receipt-order-update.md
+          curl --fail --location --retry 3 'https://github.com/AdinSagar/Web-App/releases/download/windows-receipt-6dc8cf5d/FahamPesaSetup-6dc8cf5d.exe' -o public-verified.exe
+          printf '%s\n' '063092d94dea0dfc96a89ba45b312fdfca35a6350edc4df4e6a099d3adc0245d  public-verified.exe' | sha256sum --check
+          stat --format='VERIFIED_INSTALLER_BYTES=%s' public-verified.exe
