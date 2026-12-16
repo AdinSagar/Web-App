@@ -192,7 +192,9 @@ was already accepted or its outcome is uncertain.
 ADD STAFF AFTER UPDATING
 1. Owner/Admin opens Staff and selects Add Staff.
 2. Enter the employee name, select the branch and role, then set and confirm a private four digit PIN.
-3. Wait for the ready-to-sign-in confirmation. The employee selects their name and enters their PIN.
+3. Wait for the ready-to-sign-in confirmation. Each waiter needs a different four digit PIN.
+   Waiters enter their PIN without selecting a name. Cashiers and other staff use
+   Cashier or other staff, select their name and enter their existing PIN.
 4. If login setup is incomplete, finish Set PIN for the existing employee. Do not add the employee again.
 5. Reopen connected terminal screens after updating the main cashier. Existing pairing remains valid when its address and certificate remain unchanged.
 
@@ -202,3 +204,12 @@ Select the approving manager and enter their Staff PIN, including leading zeroes
 If forgotten or locked, the owner resets the PIN under Staff. Five incorrect attempts
 temporarily lock the staff account for fifteen minutes. Cashiers cannot approve cancellations.
 
+
+FAST WAITER SWITCHING
+Tap the large orange Switch waiter button. Enter your own four digit PIN and tap Sign in.
+There is no name picker for waiters. The owner assigns a unique PIN to each waiter once.
+Saved orders retain their original waiter. The next waiter starts with a clear order screen.
+Unpaid orders remain in Open Orders. Switching waits for saved work and stops while payment
+or kitchen submission is in progress. Wrong or duplicate PINs never select another waiter.
+PIN sign-in works without internet through the running local cashier and restaurant network.
+After Windows restarts, reopen FahamPesa and use the staff PIN. No routine owner login is needed.
