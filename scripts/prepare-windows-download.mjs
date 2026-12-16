@@ -2,11 +2,11 @@ import { createHash } from 'node:crypto';
 import { mkdir, writeFile, rename, readFile, readdir, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
-export const archiveName = 'FahamPesaSetup-785d496a.exe';
-export const expectedSha256 = '9de80fc6f92f893793596b6c826ad76ad296a45c75da8fcaa27427b53af1a16e';
-export const source = `https://github.com/AdinSagar/Web-App/releases/download/windows-waiter-785d496a/FahamPesaSetup-785d496a.exe`;
+export const archiveName = 'FahamPesaSetup-93570caa.exe';
+export const expectedSha256 = '2609dc680bcd1100e92c9edbbf6a2eb58c1f3f820d1d04a3204b82b9a98d4b9b';
+export const source = `https://github.com/AdinSagar/Web-App/releases/download/windows-receipt-93570caa/FahamPesaSetup-93570caa.exe`;
 export function verifyArchive(bytes) {
-  if (bytes.length !== 243415040 || createHash('sha256').update(bytes).digest('hex') !== expectedSha256) {
+  if (bytes.length !== 243415552 || createHash('sha256').update(bytes).digest('hex') !== expectedSha256) {
     throw new Error('Windows package integrity verification failed');
   }
 }

@@ -1,7 +1,7 @@
-name: Waiter printer download release checks
+name: Receipt and clear order download release checks
 on:
   push:
-    branches: [codex/website-waiter-printer]
+    branches: [codex/website-receipt-update]
   workflow_dispatch:
 permissions:
   contents: read

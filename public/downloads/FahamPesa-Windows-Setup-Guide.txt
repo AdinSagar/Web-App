@@ -6,17 +6,34 @@ The main cashier hosts the restaurant locally. Other terminals connect to it.
 The owner manages staff roles and permissions in Staff settings.
 Supported setup: one active branch, one cashier host, waiter terminals and dedicated printers.
 
-WAITER USB PRINTER FIX
-For a working cashier and a separate USB printer beside the waiter:
-1. Download this installer onto the WAITER computer only.
-2. Choose Connect to existing cashier. Setup reuses the trusted desktop connection.
-   If needed, enter the existing cashier address and connection code.
-3. Select the printer installed on this waiter computer.
-   Example from the customer equipment: Xprinter XP-D365B.
-4. Enter the local owner password once and choose Set up waiter printer.
-5. Open Settings and press Test waiter printer. Confirm paper comes from this printer.
-Cashier receipts, kitchen assignments, orders, staff and the cashier installation remain intact.
+RECEIPT, CLEAR ORDER AND PERFORMANCE UPDATE
+1. Finish service and close FahamPesa on every terminal.
+2. Run this installer on the EXISTING MAIN CASHIER. Choose Update application.
+   Wait for completion. Keep the cashier powered on.
+3. Run the SAME installer on the WAITER computer. Choose Connect to existing cashier.
+   Reuse its saved connection, select the existing Windows printer, and choose
+   Set up waiter printer. Enter the local owner password when requested.
+4. Reopen FahamPesa on both computers. Owner saves the restaurant phone in
+   Settings > Business and the Paybill/Till and account instructions in Payment settings.
+5. Test a NEW unpaid waiter bill and a NEW paid cashier receipt. Check the paper.
+   Previously saved documents keep their original details on reprint.
+
+CLEAR / NEW ORDER
+Available on both waiter and cashier Current Order screens.
+Clears the selected screen and starts a fresh order. Previous unpaid orders stay
+under Open Orders. Sales, payments and printer history are retained.
+This action does not cancel food or erase debt. Cancellation still needs approval.
+
+OFFLINE PERFORMANCE
+The order screen no longer scans sales history and sync queues on each render.
+The local cashier and restaurant network must remain available during internet loss.
+Verify responsiveness on the actual POS equipment before service.
+
+WAITER USB PRINTER SETUP
+Choose the Windows printer attached to the waiter, for example Xprinter XP-D365B.
 Use receipt mode on printers supporting both labels and ESC/POS receipts.
+Test waiter printing from Settings and confirm paper comes from the waiter printer.
+Cashier and kitchen assignments remain configured separately.
 
 AFTER POWER RETURNS
 When Windows and the restaurant network are running, printing reconnects automatically.
@@ -124,7 +141,7 @@ The cashier records payment and retains payment receipt printing and reprinting.
 Kitchen cooking tickets remain separate and contain no prices.
 Repeated taps on the unchanged bill reuse its queued job. Check paper before requesting
 a labelled copy from printer settings if the outcome is uncertain.
-For USB beside the waiter, use the WAITER USB PRINTER FIX steps at the start of this guide.
+For USB beside the waiter, use the WAITER USB PRINTER SETUP steps at the start of this guide.
 The existing installer now installs the local Windows print station on that computer.
 
 DAILY OPERATION
