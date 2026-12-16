@@ -1,0 +1,24 @@
+name: Publish verified receipt and clear order installer
+on:
+  push:
+    branches: [codex/publish-receipt-93570caa]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish the Windows tested installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail --location --retry 3 'https://receipt-installer-transfer-staging.up.railway.app/release.zip' -o release.zip
+          unzip -q release.zip -d verified
+          mv verified/FahamPesaSetup.exe 'FahamPesaSetup-93570caa.exe'
+          printf '%s\n' '2609dc680bcd1100e92c9edbbf6a2eb58c1f3f820d1d04a3204b82b9a98d4b9b  FahamPesaSetup-93570caa.exe' > SHA256SUMS-93570caa.txt
+          sha256sum --check SHA256SUMS-93570caa.txt
+          gh release create windows-receipt-93570caa 'FahamPesaSetup-93570caa.exe' SHA256SUMS-93570caa.txt --target "$GITHUB_SHA" --title 'FahamPesa 2026.12.16.2 receipts and clear order' --notes-file docs/receipt-order-update.md
+          curl --fail --location --retry 3 'https://github.com/AdinSagar/Web-App/releases/download/windows-receipt-93570caa/FahamPesaSetup-93570caa.exe' -o public-verified.exe
+          printf '%s\n' '2609dc680bcd1100e92c9edbbf6a2eb58c1f3f820d1d04a3204b82b9a98d4b9b  public-verified.exe' | sha256sum --check
+          stat --format='VERIFIED_INSTALLER_BYTES=%s' public-verified.exe
