@@ -19,7 +19,8 @@ export default function InstallationPage() {
         <h1 className="font-archivo text-3xl sm:text-5xl font-semibold mb-5">Your restaurant. Connected locally.</h1>
         <p className="text-lg text-[#64748b] mb-7">One Windows installer for your cashier, waiters, managers and owner. Connect each terminal to the main cashier over the restaurant network.</p>
         <a href={BUSINESS_INSTALL_URL} download className="inline-flex items-center gap-2 bg-[#ff6b00] hover:bg-[#e65f00] text-white px-7 py-4 rounded-xl font-semibold"><Download size={20}/>Download FahamPesa for Windows</a>
-        <p className="text-sm text-[#64748b] mt-4">Windows 10/11 x64 · 243.4 MB · Version 2026.12.16.2 · Build 6dc8cf5d</p>
+        <p className="text-sm text-[#64748b] mt-4">Windows 10/11 x64 · 243.4 MB · Version 2026.12.16.3 · Build 98ed94d4</p>
+        <p className="mt-3 text-sm font-semibold">Interrupted update recovery: close every POS screen. On the main cashier, repair its connection if the address changed, then choose Update application. This installer resumes the previous update from its saved files before applying the new release. Keep existing installation and data folders intact.</p>
         <p className="mt-3 text-sm font-semibold">Receipt and order update: update the main cashier first, then update waiter printing with this same installer. New cashier receipts and waiter bills include your saved phone and M-Pesa details. Both screens include Clear / New order. Waiters switch with their own four digit PIN, without selecting a name. Saved unpaid orders remain in Open Orders.</p>
         <p className="mt-3 text-sm">Existing print jobs no longer block setup. They are preserved for review in Settings, Printers. Unfinished old jobs do not print automatically.</p>
         <p className="mt-3 text-sm">Previous setup stopped during database initialization? Close the old setup and run this replacement. It safely recovers an empty failed setup while preserving your saved account details. No PowerShell commands or folder deletion are needed.</p>
@@ -51,7 +52,7 @@ export default function InstallationPage() {
       <section className="bg-[#001031] text-white rounded-2xl p-6 sm:p-8 mt-6">
         <h2 className="text-xl font-semibold flex items-center gap-2 mb-3"><ShieldCheck size={22}/>Verify your download</h2>
         <p className="text-sm text-slate-300 mb-3">The downloaded EXE must match this SHA-256 checksum. The installer verifies its bundled files automatically.</p>
-        <code className="block break-all text-xs sm:text-sm">063092d94dea0dfc96a89ba45b312fdfca35a6350edc4df4e6a099d3adc0245d</code>
+        <code className="block break-all text-xs sm:text-sm">c0816f93ac5f9d9c49609270d4437e3c421d052cc7ecd75316c70462074471e6</code>
         <a href="/downloads/SHA256SUMS.txt" className="inline-block underline mt-4">Download checksum</a>
         <p className="text-sm text-slate-300 mt-4">Before service, test a new order, additional items, a cancellation, partial and final payments, printer disconnection, internet loss and a Windows restart on your actual equipment. Keep the cashier and router powered on. Reinstalling never authorizes deleting existing sales.</p>
       </section>
