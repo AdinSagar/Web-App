@@ -1,12 +1,25 @@
 FAHAMPESA WINDOWS RESTAURANT SETUP
 
+APPROVED RECEIPT LAYOUT UPDATE
+Version 2026.12.17.2, Build da8bd8d2
+File: FahamPesaSetup-da8bd8d2.exe
+1. Finish service and close FahamPesa screens.
+2. On the EXISTING cashier, choose Update application and wait for completion.
+3. On the waiter, use the same installer. Choose Connect to existing cashier,
+   reuse its saved connection, select its existing printer, then Set up waiter printer.
+4. Reopen FahamPesa. Print a new waiter bill and cashier payment receipt.
+The waiter bill says UNPAID. Both layouts include Powered by FahamPesa.
+Existing sales, taxes, staff, printer assignments and recovery behavior are preserved.
+Updating only the waiter changes only the waiter printer layout.
+Do not create another main cashier.
+
 Download: https://fahampesa.com/installation
-Use the same FahamPesaSetup.exe on every restaurant computer.
+Use the same FahamPesaSetup-da8bd8d2.exe on every restaurant computer.
 The main cashier hosts the restaurant locally. Other terminals connect to it.
 The owner manages staff roles and permissions in Staff settings.
 Supported setup: one active branch, one cashier host, waiter terminals and dedicated printers.
 
-RECEIPT, CLEAR ORDER AND PERFORMANCE UPDATE
+PREVIOUS RECEIPT, CLEAR ORDER AND PERFORMANCE FEATURES
 1. Finish service and close FahamPesa on every terminal.
 2. Run this installer on the EXISTING MAIN CASHIER. Choose Update application.
    Wait for completion. Keep the cashier powered on.
@@ -59,7 +72,7 @@ and private database password. Existing databases and sales are not erased.
 No PowerShell commands, folder deletion or separate PostgreSQL installation are needed.
 
 INSTALL THE CASHIER
-1. Download and open FahamPesaSetup.exe. Approve the administrator prompt.
+1. Download and open FahamPesaSetup-da8bd8d2.exe. Approve the administrator prompt.
    This release is unsigned. Windows might show an unknown-publisher warning.
    For a verified FahamPesa download, use More info > Run anyway if SmartScreen offers it.
    Managed computers might require their Windows administrator to approve installation.
@@ -90,7 +103,7 @@ CONNECT OTHER COMPUTERS
    Reserve LAN printer addresses too. Install USB printer drivers and test printing.
 2. On the cashier desktop, open FahamPesa Waiter Setup > START-HERE.txt.
    Read its cashier HTTPS address and 16 character connection code.
-3. Download and open the same FahamPesaSetup.exe on the waiter, manager or extra cashier computer.
+3. Download and open the same FahamPesaSetup-da8bd8d2.exe on the waiter, manager or extra cashier computer.
 4. Choose Connect to existing cashier. Enter the address and connection code.
 5. Open the FahamPesa POS desktop shortcut and sign in with the assigned account.
 Users receive only their assigned permissions. Terminal setup does not grant cashier,
@@ -137,7 +150,7 @@ In printer settings its role is WAITER and local destination is waiter.
 Tap Print Bill beside Send to Kitchen on Current Order. Open Orders and Kitchen also support it.
 Hand the UNPAID customer bill to the
 guest to take to the cashier. It includes order/table details, prices and amount due.
-The bill says Pay by M-Pesa at the cashier and Payment is not yet confirmed.
+The bill says UNPAID, Please pay at the cashier, and Not proof of payment.
 Printing does not record a payment. Existing partial payments reduce the printed balance.
 The cashier records payment and retains payment receipt printing and reprinting.
 Kitchen cooking tickets remain separate and contain no prices.

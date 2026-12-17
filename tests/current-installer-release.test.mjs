@@ -10,4 +10,8 @@ test('installation page checksum and all download references match the packaged 
  assert.ok(links.includes('/downloads/'+archiveName));
  assert.ok(source.endsWith('/'+archiveName));
  assert.ok(page.includes('Build '+archiveName.match(/Setup-([^.]+)/)[1]));
+ const modal=await readFile(new URL('../src/components/DownloadModal.tsx',import.meta.url),'utf8');
+ const config=await readFile(new URL('../next.config.ts',import.meta.url),'utf8');
+ assert.ok(modal.includes("triggerDownload(BUSINESS_INSTALL_URL, '"+archiveName+"')"));
+ assert.ok(config.includes('filename="'+archiveName+'"'));
 });
