@@ -1,41 +1,32 @@
-name: Publish approved receipt installer
+name: Publish approved cashier shift installer
 on:
   push:
-    branches: [codex/website-receipt-layout]
+    branches: [codex/website-cashier-shifts]
+    paths: [.github/workflows/receipt-layout-release.yml]
 permissions:
   contents: read
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Publish exact Windows-tested installer
+      - name: Check all download references
+        run: node --test tests/current-installer-release.test.mjs
+      - name: Publish exact approved Windows-tested installer
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          curl --fail --location --retry 3 'https://receipt-installer-transfer-staging.up.railway.app/release.zip' -o release.zip
-          printf '%s\n' '35bba5fb6326ac73b2eba78cf042b641e0e439731e0654e355f48d9c9b4aa474  release.zip' | sha256sum --check
+          curl --fail --location --retry 3 'https://cashier-installer-transfer-b8992195-production.up.railway.app/release.zip' -o release.zip
+          printf '%s\n' '7c082075cd98eaa5ff24347a8e332dda73e688ce44ec1aa78c6775e6374710f7  release.zip' | sha256sum --check
           unzip -q release.zip -d verified
-          mv verified/FahamPesaSetup.exe FahamPesaSetup-da8bd8d2.exe
-          printf '%s\n' 'd381905862990c1269598f477a3948850981b722ef88645a1b29c6dbbe73c9f8  FahamPesaSetup-da8bd8d2.exe' > SHA256SUMS-da8bd8d2.txt
-          sha256sum --check SHA256SUMS-da8bd8d2.txt
-          gh release create windows-receipts-da8bd8d2 FahamPesaSetup-da8bd8d2.exe SHA256SUMS-da8bd8d2.txt verified/package-evidence.json --target "$GITHUB_SHA" --title 'FahamPesa 2026.12.17.2 receipt layout' --notes-file docs/releases/windows-receipts-da8bd8d2.md
-          curl --fail --location --retry 3 'https://github.com/AdinSagar/Web-App/releases/download/windows-receipts-da8bd8d2/FahamPesaSetup-da8bd8d2.exe' -o public-verified.exe
-          printf '%s\n' 'd381905862990c1269598f477a3948850981b722ef88645a1b29c6dbbe73c9f8  public-verified.exe' | sha256sum --check
-          test "$(stat --format=%s public-verified.exe)" = 243427328
-  website:
-    needs: publish
-    runs-on: ubuntu-latest
-    env:
-      STRIPE_SECRET_KEY: sk_test_ci_placeholder
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: node --test tests/current-installer-release.test.mjs
-      - run: npm run build
+          mv verified/FahamPesaSetup.exe FahamPesaSetup-b8992195.exe
+          printf '%s\n' '7a91c501d37ac67cc2e77caeee249166927632cf7e76af59f4038b9571299886  FahamPesaSetup-b8992195.exe' > SHA256SUMS-b8992195.txt
+          sha256sum --check SHA256SUMS-b8992195.txt
+          test "$(stat --format=%s FahamPesaSetup-b8992195.exe)" = 243835392
+          gh release create windows-shifts-b8992195 FahamPesaSetup-b8992195.exe SHA256SUMS-b8992195.txt verified/package-evidence.json docs/releases/windows-shifts-b8992195-verification.json --target "$GITHUB_SHA" --title 'FahamPesa 2026.12.17.3 cashier shifts and printing' --notes-file docs/releases/windows-shifts-b8992195.md
+          curl --fail --location --retry 3 'https://github.com/AdinSagar/Web-App/releases/download/windows-shifts-b8992195/FahamPesaSetup-b8992195.exe' -o public-verified.exe
+          printf '%s\n' '7a91c501d37ac67cc2e77caeee249166927632cf7e76af59f4038b9571299886  public-verified.exe' | sha256sum --check
+          test "$(stat --format=%s public-verified.exe)" = 243835392

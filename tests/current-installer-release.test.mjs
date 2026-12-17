@@ -15,3 +15,4 @@ test('installation page checksum and all download references match the packaged 
  assert.ok(modal.includes("triggerDownload(BUSINESS_INSTALL_URL, '"+archiveName+"')"));
  assert.ok(config.includes('filename="'+archiveName+'"'));
 });
+

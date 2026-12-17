@@ -1,0 +1,35 @@
+{
+  "manifestFilesVerified": 12166,
+  "packageFiles": 12168,
+  "missingBaselineFiles": 0,
+  "unexpectedChangedFiles": 0,
+  "addedFiles": [
+    "apps/business-api/dist/db/cashier-shifts.js",
+    "apps/business-api/dist/db/collection-approval.js",
+    "apps/business-api/migrations/034_restaurant_cashier_shifts.sql",
+    "apps/business-api/migrations/035_restaurant_collection_corrections.sql",
+    "dist/business-web/app.bundle.25b371f7ef32b68d.js",
+    "dist/business-web/src/ui/cashier-shifts.js"
+  ],
+  "changedFiles": [
+    "Setup.exe",
+    "apps/business-api/dist/coordinator/local-app.js",
+    "apps/business-api/dist/coordinator/restaurant-coordinator.js",
+    "apps/business-api/dist/db/restaurant-completion-store.js",
+    "apps/business-api/dist/db/restaurant-refund-store.js",
+    "dist/business-web/app.bundle.v5.js",
+    "dist/business-web/index.html",
+    "dist/business-web/src/restaurant/restaurant-completion-service.js",
+    "dist/business-web/src/ui/restaurant-operations-screen.js",
+    "dist/business-web/src/ui/restaurant-pos-screen.js",
+    "dist/business-web/sw.js",
+    "manifest.json",
+    "tools/print-agent/agent.mjs",
+    "tools/windows-pos/Install-TerminalPrinter.ps1",
+    "tools/windows-pos/pair-terminal-printer.mjs",
+    "tools/windows-pos/upgrade-database.mjs"
+  ],
+  "sha256": "7a91c501d37ac67cc2e77caeee249166927632cf7e76af59f4038b9571299886",
+  "bytes": 243835392,
+  "source": "b8992195a522ede7518d9d3269acb68698b35d93"
+}

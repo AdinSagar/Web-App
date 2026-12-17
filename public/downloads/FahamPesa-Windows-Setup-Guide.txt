@@ -1,20 +1,23 @@
 FAHAMPESA WINDOWS RESTAURANT SETUP
 
-APPROVED RECEIPT LAYOUT UPDATE
-Version 2026.12.17.2, Build da8bd8d2
-File: FahamPesaSetup-da8bd8d2.exe
+APPROVED CASHIER SHIFTS AND WAITER PRINTING UPDATE
+Version 2026.12.17.3, Build b8992195
+File: FahamPesaSetup-b8992195.exe
 1. Finish service and close FahamPesa screens.
 2. On the EXISTING cashier, choose Update application and wait for completion.
 3. On the waiter, use the same installer. Choose Connect to existing cashier,
    reuse its saved connection, select its existing printer, then Set up waiter printer.
 4. Reopen FahamPesa. Print a new waiter bill and cashier payment receipt.
+5. At the next handover, select Start shift and enter the opening cash float.
+6. Use My shift > Correct collections for manager or owner PIN-approved reconciliation.
 The waiter bill says UNPAID. Both layouts include Powered by FahamPesa.
 Existing sales, taxes, staff, printer assignments and recovery behavior are preserved.
-Updating only the waiter changes only the waiter printer layout.
+Updating only the waiter applies the printing update.
+The new cashier shift and collection controls require updating the main cashier.
 Do not create another main cashier.
 
 Download: https://fahampesa.com/installation
-Use the same FahamPesaSetup-da8bd8d2.exe on every restaurant computer.
+Use the same FahamPesaSetup-b8992195.exe on every restaurant computer.
 The main cashier hosts the restaurant locally. Other terminals connect to it.
 The owner manages staff roles and permissions in Staff settings.
 Supported setup: one active branch, one cashier host, waiter terminals and dedicated printers.
@@ -72,7 +75,7 @@ and private database password. Existing databases and sales are not erased.
 No PowerShell commands, folder deletion or separate PostgreSQL installation are needed.
 
 INSTALL THE CASHIER
-1. Download and open FahamPesaSetup-da8bd8d2.exe. Approve the administrator prompt.
+1. Download and open FahamPesaSetup-b8992195.exe. Approve the administrator prompt.
    This release is unsigned. Windows might show an unknown-publisher warning.
    For a verified FahamPesa download, use More info > Run anyway if SmartScreen offers it.
    Managed computers might require their Windows administrator to approve installation.
@@ -103,7 +106,7 @@ CONNECT OTHER COMPUTERS
    Reserve LAN printer addresses too. Install USB printer drivers and test printing.
 2. On the cashier desktop, open FahamPesa Waiter Setup > START-HERE.txt.
    Read its cashier HTTPS address and 16 character connection code.
-3. Download and open the same FahamPesaSetup-da8bd8d2.exe on the waiter, manager or extra cashier computer.
+3. Download and open the same FahamPesaSetup-b8992195.exe on the waiter, manager or extra cashier computer.
 4. Choose Connect to existing cashier. Enter the address and connection code.
 5. Open the FahamPesa POS desktop shortcut and sign in with the assigned account.
 Users receive only their assigned permissions. Terminal setup does not grant cashier,
@@ -226,3 +229,23 @@ Unpaid orders remain in Open Orders. Switching waits for saved work and stops wh
 or kitchen submission is in progress. Wrong or duplicate PINs never select another waiter.
 PIN sign-in works without internet through the running local cashier and restaurant network.
 After Windows restarts, reopen FahamPesa and use the staff PIN. No routine owner login is needed.
+
+
+CASHIER SHIFTS AND COLLECTION CORRECTIONS
+
+Update the existing main cashier to use these controls. No new restaurant setup is needed.
+Start shift tracking at a handover. Prior collections remain in sales history.
+
+1. Open Payments or the cashier POS, select Start shift, and enter the opening cash float.
+2. Cashiers collect payments and end their own shifts without manager approval.
+3. Check M-Pesa receipts against the payment statement before confirming a payment.
+4. To correct collected totals, open My shift, then Correct collections.
+5. Select Cash or M-Pesa. Enter the confirmed collection and explain the difference.
+6. A manager enters their Staff PIN, or the owner enters their approval PIN from Settings.
+7. Recorded sales, customer receipts and expected drawer cash stay intact. The summary
+   shows the confirmed collection, adjustment, approver, time and reason.
+8. Use Shifts to review a previous handover. A collection correction retains its original summary.
+
+For waiter printing with an old cashier binding, confirm the current cashier connection,
+select Reconnect to this cashier and approve with the local owner password.
+Saved printer history remains intact. Check physical paper output after setup.
