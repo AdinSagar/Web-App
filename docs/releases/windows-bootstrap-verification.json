@@ -1,0 +1,11 @@
+{
+  "persistentExitLog": true,
+  "payloadIdentical": true,
+  "coldInteractiveMenu": true,
+  "permissionReuse": true,
+  "physicalCustomerMachineTest": false,
+  "source": "f1606edbce35432e93ead1a368c5349e251bfac5",
+  "warmInteractiveMenu": true,
+  "visibleFailureReport": true,
+  "initialStageResponsive": true
+}

@@ -1,4 +1,10 @@
-# Cashier local printing update
+# Installer startup correction
+
+This release changes only the outer Windows installer. Initial folder checks and payload verification run off the UI thread, with separate phase labels, percentage and elapsed time. Existing correct directory permissions are reused. Child exits are saved to a diagnostic log and unsuccessful exits display a visible message.
+
+The embedded package is identical to release 357ff504, including all 12,174 files, printing, waiter code and the existing update script. Validation covers first and repeated interactive launch, visible menu, failure messages, log persistence, checksum rejection and permission preservation. The customer PC has not been tested remotely.
+
+## Included previous cashier printing correction
 
 The cashier screen already opens through localhost, but its print service still used the saved LAN address. Disabling Wi-Fi therefore prevented USB print jobs from reaching the cashier print service.
 

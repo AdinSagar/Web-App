@@ -1,17 +1,13 @@
 {
-  "changed": [
-    "manifest.json",
-    "Setup.exe",
-    "tools/windows-pos/Update-CashierStartup.ps1"
-  ],
-  "added": [
-    "cashier-printing/cashier-print-agent.mjs",
-    "cashier-printing/check-cashier-printing.mjs",
-    "cashier-printing/print-supervisor.mjs"
-  ],
-  "source": "357ff5046bd4a0559b65059c777fc03ed6260042",
+  "payloadIdentical": true,
+  "payloadSha256": "f9e78ce727556cc6c0550d89521fcb3b4ab7a3284ea8d2a866079dcbdeb5cd2c",
+  "changedPayloadFiles": [],
+  "sha256": "269d231b229b7fcad41359673a50b1927f57e558d21c283e6c0cb27fe0b65659",
+  "addedPayloadFiles": [],
   "files": 12174,
-  "baseline": "c76899f8",
-  "bytes": 243848704,
-  "sha256": "6f4db48fd82b558bb30b8cf8689a6824d014c1bd6a7b08c4b796987b14470002"
+  "baseline": "357ff504",
+  "bytes": 243854848,
+  "source": "f1606edbce35432e93ead1a368c5349e251bfac5",
+  "outerBootstrapOnly": true,
+  "missingPayloadFiles": []
 }
