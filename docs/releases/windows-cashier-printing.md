@@ -7,3 +7,5 @@ This update changes only the installed cashier print supervisor and adds its loc
 Requires installed cashier startup build c76899f8. Update the cashier only. No waiter update or reconnection is needed. Network printers and remote waiter access still require the local network.
 
 Validation: exact installer payload, Windows native print spooler output with network adapters disabled, exact receipt bytes, service recovery, repeat installation without duplicate receipts, saved configuration and records, unchanged waiter LAN PIN endpoint. Physical customer printer output remains a customer-side check.
+
+Installer correction: wait up to 30 seconds for a protected maintenance mutex to close when another Windows account denies access. Keep the same shared lock and its permissions. A SYSTEM-owned restricted mutex reproduces the reported access denial. The exact bundled updater must leave printing files unchanged while blocked and complete once SYSTEM closes the lock. Printing implementation and application files remain unchanged.

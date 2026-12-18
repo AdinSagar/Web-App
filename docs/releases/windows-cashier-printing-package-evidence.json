@@ -1,17 +1,17 @@
 {
-  "baseline": "c76899f8",
-  "files": 12174,
-  "sha256": "4daef101776dcfad35b6efb69d550be1cd908df354d79b2494868800a67609d0",
-  "source": "e6976764a66c271847f6f1cd0b8c03a607a73edb",
-  "changed": [
-    "manifest.json",
-    "Setup.exe",
-    "tools/windows-pos/Update-CashierStartup.ps1"
-  ],
   "added": [
     "cashier-printing/cashier-print-agent.mjs",
     "cashier-printing/check-cashier-printing.mjs",
     "cashier-printing/print-supervisor.mjs"
   ],
-  "bytes": 243846144
+  "baseline": "c76899f8",
+  "bytes": 243846656,
+  "files": 12174,
+  "sha256": "103b0a686f6716037517429beb2c3c8cac4ea7fcfefc6fad961b28bb038d4598",
+  "changed": [
+    "manifest.json",
+    "Setup.exe",
+    "tools/windows-pos/Update-CashierStartup.ps1"
+  ],
+  "source": "b071c63957b3e215a6d283f66dc7a95989cc43e6"
 }

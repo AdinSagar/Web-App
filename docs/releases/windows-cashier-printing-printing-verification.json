@@ -1,19 +1,22 @@
 {
+  "systemMutexPermissions": true,
+  "cashierSaleOffline": true,
   "restartNoDuplicate": true,
+  "existingDataPreserved": true,
+  "printerConfigurationPreserved": true,
+  "changedInstalledFiles": [
+    "tools/windows-pos/print-supervisor.mjs"
+  ],
   "reinstallIdempotent": true,
   "addedInstalledFiles": [
     "tools/windows-pos/cashier-print-agent.mjs"
   ],
+  "mutexExclusion": true,
+  "verificationSource": "b071c63957b3e215a6d283f66dc7a95989cc43e6",
   "cashierApiHeartbeat": true,
-  "printerConfigurationPreserved": true,
-  "networkAdaptersDisabled": true,
-  "cashierSaleOffline": true,
-  "physicalPrinterTest": false,
+  "source": "b071c63957b3e215a6d283f66dc7a95989cc43e6",
   "waiterLanLoginPreserved": true,
-  "changedInstalledFiles": [
-    "tools/windows-pos/print-supervisor.mjs"
-  ],
-  "source": "e6976764a66c271847f6f1cd0b8c03a607a73edb",
+  "networkAdaptersDisabled": true,
   "windowsSpoolerReceiptBytes": true,
-  "existingDataPreserved": true
+  "physicalPrinterTest": false
 }
