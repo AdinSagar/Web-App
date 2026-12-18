@@ -1,13 +1,13 @@
 FAHAMPESA CASHIER PRINTING UPDATE
-Version 2026.12.17.6, Build b071c639
-File: FahamPesaSetup-b071c639.exe
+Version 2026.12.18.1, Build 357ff504
+File: FahamPesaSetup-357ff504.exe
 
 For the existing cashier with startup build c76899f8 installed.
 This build also corrects the installer shared-lock access-denied error.
 Update the CASHIER ONLY. Leave the waiter computer unchanged.
 
 1. Keep the cashier open. Finish the current print before updating.
-2. Download FahamPesaSetup-b071c639.exe from https://fahampesa.com/installation.
+2. Download FahamPesaSetup-357ff504.exe from https://fahampesa.com/installation.
 3. Run it on the cashier and choose Update application.
 4. Wait for the cashier printing connected message.
 5. Refresh Settings > Printers and select Test cashier printer once.
@@ -26,3 +26,5 @@ printing files if the connection check fails.
 Automated Windows tests cover the native print spooler with network adapters
 disabled, exact receipt bytes, service restart and duplicate prevention.
 Physical output must still be confirmed on the customer's printer.
+
+During installation, Checking file shows the file number and current file. Leave one installer open until it finishes. A stalled file check reports an error before applying the update.

@@ -1,0 +1,13 @@
+{
+  "baseline": "b071c639",
+  "candidate": "357ff504",
+  "files": 12174,
+  "missingFiles": [],
+  "addedFiles": [],
+  "changedFiles": [
+    "Setup.exe",
+    "manifest.json"
+  ],
+  "allApplicationAndPrintingFilesIdentical": true,
+  "manifestFileHashesIdentical": true
+}
