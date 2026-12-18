@@ -2,11 +2,11 @@ import { createHash } from 'node:crypto';
 import { mkdir, writeFile, rename, readFile, readdir, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
-export const archiveName = 'FahamPesaSetup-b8992195.exe';
-export const expectedSha256 = '7a91c501d37ac67cc2e77caeee249166927632cf7e76af59f4038b9571299886';
-export const source = `https://github.com/AdinSagar/Web-App/releases/download/windows-shifts-b8992195/FahamPesaSetup-b8992195.exe`;
+export const archiveName = 'FahamPesaSetup-c76899f8.exe';
+export const expectedSha256 = 'bef2ab1c2ee0c587af697cb9ecd1230ac43e9c48054f7a0fdfd58a2a3bd9d9df';
+export const source = `https://github.com/AdinSagar/Web-App/releases/download/windows-startup-c76899f8/FahamPesaSetup-c76899f8.exe`;
 export function verifyArchive(bytes) {
-  if (bytes.length !== 243835392 || createHash('sha256').update(bytes).digest('hex') !== expectedSha256) {
+  if (bytes.length !== 243844096 || createHash('sha256').update(bytes).digest('hex') !== expectedSha256) {
     throw new Error('Windows package integrity verification failed');
   }
 }
@@ -32,5 +32,6 @@ export async function prepareDownload() {
   console.log(`Verified Windows download: ${bytes.length} bytes, SHA-256 ${expectedSha256}`);
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) await prepareDownload();
+
 
 

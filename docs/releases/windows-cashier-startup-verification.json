@@ -1,0 +1,15 @@
+{
+  "nativeStartupScreen": true,
+  "cashierLoginOffline": true,
+  "networkAdaptersDisabled": true,
+  "source": "c76899f8fdf0d808bad4f5b6311ef006cfbd4a5b",
+  "delayedServiceStartup": true,
+  "savedSalesPreserved": true,
+  "configurationPreserved": true,
+  "shiftReadOffline": true,
+  "freshBrowserOffline": true,
+  "waiterLanPreserved": true,
+  "physicalPowerCut": false,
+  "verificationSource": "f216fdc66af5f48463ace3b919d2a13abb5a8bf6",
+  "workflowRun": "https://github.com/AdinSagar/fahampesa-business-web/actions/runs/50209313144"
+}

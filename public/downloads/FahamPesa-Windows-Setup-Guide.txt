@@ -1,251 +1,32 @@
-FAHAMPESA WINDOWS RESTAURANT SETUP
+FAHAMPESA CASHIER STARTUP UPDATE
+Version 2026.12.17.4, Build c76899f8
+File: FahamPesaSetup-c76899f8.exe
 
-APPROVED CASHIER SHIFTS AND WAITER PRINTING UPDATE
-Version 2026.12.17.3, Build b8992195
-File: FahamPesaSetup-b8992195.exe
-1. Finish service and close FahamPesa screens.
-2. On the EXISTING cashier, choose Update application and wait for completion.
-3. On the waiter, use the same installer. Choose Connect to existing cashier,
-   reuse its saved connection, select its existing printer, then Set up waiter printer.
-4. Reopen FahamPesa. Print a new waiter bill and cashier payment receipt.
-5. At the next handover, select Start shift and enter the opening cash float.
-6. Use My shift > Correct collections for manager or owner PIN-approved reconciliation.
-The waiter bill says UNPAID. Both layouts include Powered by FahamPesa.
-Existing sales, taxes, staff, printer assignments and recovery behavior are preserved.
-Updating only the waiter applies the printing update.
-The new cashier shift and collection controls require updating the main cashier.
-Do not create another main cashier.
+Update only the existing cashier running application b8992195.
+The waiter and its printer do not need an update.
 
-Download: https://fahampesa.com/installation
-Use the same FahamPesaSetup-b8992195.exe on every restaurant computer.
-The main cashier hosts the restaurant locally. Other terminals connect to it.
-The owner manages staff roles and permissions in Staff settings.
-Supported setup: one active branch, one cashier host, waiter terminals and dedicated printers.
+1. Save current orders, finish the current payment and close the cashier screen.
+2. Download FahamPesaSetup-c76899f8.exe from https://fahampesa.com/installation.
+3. Run it on the CASHIER and choose Update application.
+4. Wait for the completion message.
+5. Open FahamPesa POS from the cashier desktop. Use this new shortcut,
+   not an old pinned browser shortcut which opens the network IP address.
+6. The startup screen waits for the local service, then opens
+   https://localhost:18443. Choose Cashier or other staff, select the cashier,
+   and sign in with the existing PIN.
+7. Confirm saved orders and shift history. Restart Windows and test the new
+   desktop shortcut with Wi-Fi disabled. Reconnect the restaurant network
+   before using the waiter and network printing.
 
-PREVIOUS RECEIPT, CLEAR ORDER AND PERFORMANCE FEATURES
-1. Finish service and close FahamPesa on every terminal.
-2. Run this installer on the EXISTING MAIN CASHIER. Choose Update application.
-   Wait for completion. Keep the cashier powered on.
-3. Run the SAME installer on the WAITER computer. Choose Connect to existing cashier.
-   Reuse its saved connection, select the existing Windows printer, and choose
-   Set up waiter printer. Enter the local owner password when requested.
-4. Reopen FahamPesa on both computers. If the old screen remains, wait a few seconds,
-   close every FahamPesa window on that computer and open it again. Keep browser data.
-   Owner saves the restaurant phone in
-   Settings > Business and the Paybill/Till and account instructions in Payment settings.
-5. Test a NEW unpaid waiter bill and a NEW paid cashier receipt. Check the paper.
-   Previously saved documents keep their original details on reprint.
+The cashier local address does not depend on Wi-Fi or internet.
+The waiter still uses its existing LAN address and connection code.
+Printer destinations, receipts, shifts, staff, sales and database tables stay intact.
+The update does not reset daily sales, import records or change payment totals.
 
-CLEAR / NEW ORDER
-Available on both waiter and cashier Current Order screens.
-Clears the selected screen and starts a fresh order. Previous unpaid orders stay
-under Open Orders. Sales, payments and printer history are retained.
-This action does not cancel food or erase debt. Cancellation still needs approval.
+If the local service takes longer to start, use Try again in the startup screen.
+If an error appears during the update, send support the exact message.
+Do not uninstall, delete data, repair the network, or reconnect the waiter for this fix.
+Older or different application versions stop safely for support review.
 
-OFFLINE PERFORMANCE
-The order screen no longer scans sales history and sync queues on each render.
-The local cashier and restaurant network must remain available during internet loss.
-Verify responsiveness on the actual POS equipment before service.
-
-WAITER USB PRINTER SETUP
-Choose the Windows printer attached to the waiter, for example Xprinter XP-D365B.
-Use receipt mode on printers supporting both labels and ESC/POS receipts.
-Test waiter printing from Settings and confirm paper comes from the waiter printer.
-Cashier and kitchen assignments remain configured separately.
-
-AFTER POWER RETURNS
-When Windows and the restaurant network are running, printing reconnects automatically.
-Staff reopen FahamPesa with their existing PINs. Owner sign-in is not required for normal recovery.
-Saved orders and printer history stay on disk. Check the paper before requesting a labelled
-reprint of an uncertain job. Do not enter an already saved payment again.
-Software does not switch the electricity, computer or router back on.
-
-BEFORE INSTALLING
-1. Use Windows 10/11 x64 on the cashier and waiter computers.
-2. Connect the cashier, waiter POS, kitchen printer and waiter bill printer to the same router.
-3. Close previous FahamPesa sales screens. Keep existing data and backups.
-4. Connect to the internet for first owner sign-in and account import.
-
-RECOVER A FAILED DATABASE SETUP
-If the previous installer stopped with "The current directory is invalid", close
-its setup window and run this replacement installer. Sign in with the same owner
-account and select Install FahamPesa. Setup checks the saved attempt and recovers
-an empty database folder automatically. It preserves the previous setup details
-and private database password. Existing databases and sales are not erased.
-No PowerShell commands, folder deletion or separate PostgreSQL installation are needed.
-
-INSTALL THE CASHIER
-1. Download and open FahamPesaSetup-b8992195.exe. Approve the administrator prompt.
-   This release is unsigned. Windows might show an unknown-publisher warning.
-   For a verified FahamPesa download, use More info > Run anyway if SmartScreen offers it.
-   Managed computers might require their Windows administrator to approve installation.
-2. Choose Set up the main cashier.
-3. Enter the restaurant owner's website email and password. Select Continue.
-4. Confirm this is the main cashier on your restaurant network, then select Install FahamPesa.
-   The address is detected automatically. Printer and connection options are optional.
-   Existing print jobs no longer block setup. They are transferred with their history.
-   Unfinished old jobs stay on hold. After setup, review them in Settings > Printers.
-   Check existing paper before requesting a labelled reprint. Do not delete sales or queues.
-5. Wait for setup to finish. Open the FahamPesa POS desktop shortcut and choose Owner access.
-   Use the same owner password entered during installation. It also works without internet.
-6. Open Staff > Add Staff. Enter the name, choose Cashier, Waiter, Manager or Chef,
-   and set a private four digit PIN. Wait for confirmation before the employee signs in.
-   Grant cancellation approval permission only to authorized managers.
-7. Connect printers and other terminals before service using the instructions below.
-
-OWNER ACCESS AFTER UPGRADING
-Existing installations keep their existing local owner password and records.
-The simpler owner-password setup applies to fresh installations. A later website password
-change does not automatically change the offline password on an existing cashier.
-Do not reinstall or delete records to change credentials.
-
-
-CONNECT OTHER COMPUTERS
-1. Keep the main cashier powered on and connected to the same private network.
-   Reserve its detected address in the router before connecting other computers.
-   Reserve LAN printer addresses too. Install USB printer drivers and test printing.
-2. On the cashier desktop, open FahamPesa Waiter Setup > START-HERE.txt.
-   Read its cashier HTTPS address and 16 character connection code.
-3. Download and open the same FahamPesaSetup-b8992195.exe on the waiter, manager or extra cashier computer.
-4. Choose Connect to existing cashier. Enter the address and connection code.
-5. Open the FahamPesa POS desktop shortcut and sign in with the assigned account.
-Users receive only their assigned permissions. Terminal setup does not grant cashier,
-manager or owner permissions. Do not create a second main cashier for the same restaurant.
-The earlier Connect-FahamPesa.exe folder method remains supported.
-The chef needs only the kitchen printer, with no additional computer.
-
-REPAIR A CHANGED CASHIER ADDRESS
-1. Close every FahamPesa sales screen. Leave the cashier connected to the restaurant network.
-2. Run this installer on the existing main cashier and choose Repair cashier connection.
-3. Select the detected restaurant network and select Repair cashier connection. Wait for the verified address and code.
-4. Run the installer again on the cashier, choose Update application, and wait for completion.
-5. On each waiter, run the same installer, choose Connect to existing cashier, and enter the address and code from the repaired cashier.
-6. Open the FahamPesa POS desktop shortcut on each terminal. Test an order and bill before service.
-No router password, USB copy or PowerShell commands are required for this repair.
-Saved server orders, staff accounts, printer assignments and print history are preserved.
-The repair uses Windows' current valid network address. It does not change Windows IP or DNS settings.
-Drafts cached in a browser at an old address are not migrated or erased. Preserve them for support.
-Future DHCP address changes require another repair and waiter reconnection. For a stable address,
-ask the restaurant network administrator to reserve the cashier address when router access is available.
-
-IF CONNECTION STOPS
-Setup shows progress during file verification and extraction. Each connection check has
-an eight second deadline. On failure, check the main cashier is running, both computers
-use the same private LAN, the cashier address has not changed, the firewall permits
-FahamPesa and both computers have the correct date and time. Avoid guest Wi-Fi isolation.
-Retry after correcting the connection. Do not disable certificate validation.
-Connection diagnostics are in the Windows user's LocalAppData/FahamPesa/WaiterSetup.log.
-If an earlier cashier installation was started on the waiter, preserve its files and
-contact support before changing the computer's purpose.
-
-TEST BEFORE SERVICE
-Use Settings > Printers & Hardware > Automatic restaurant printing for assignments,
-status and kitchen/waiter/cashier test tickets. The installer assigns the configured printers.
-Test new orders, additional items, cancellations, reprints, partial payments and final
-payments. Check paper content, quantity, cooking notes and absence of prices on kitchen tickets.
-Disconnect each printer, restore it, disconnect internet, reconnect internet and restart Windows.
-Check queued jobs and cloud synchronization after recovery. Test the actual installed drivers.
-
-WAITER BILL PRINTING
-Place a separate 80mm ESC/POS Ethernet printer beside the waiter POS and connect it to
-the same router. During cashier setup, enter its reserved IP in Waiter bill printer IP.
-In printer settings its role is WAITER and local destination is waiter.
-Tap Print Bill beside Send to Kitchen on Current Order. Open Orders and Kitchen also support it.
-Hand the UNPAID customer bill to the
-guest to take to the cashier. It includes order/table details, prices and amount due.
-The bill says UNPAID, Please pay at the cashier, and Not proof of payment.
-Printing does not record a payment. Existing partial payments reduce the printed balance.
-The cashier records payment and retains payment receipt printing and reprinting.
-Kitchen cooking tickets remain separate and contain no prices.
-Repeated taps on the unchanged bill reuse its queued job. Check paper before requesting
-a labelled copy from printer settings if the outcome is uncertain.
-For USB beside the waiter, use the WAITER USB PRINTER SETUP steps at the start of this guide.
-The existing installer now installs the local Windows print station on that computer.
-
-DAILY OPERATION
-Keep the cashier computer and router powered on during service. The local network must
-remain connected during an internet outage. Orders and payments continue locally.
-Cloud synchronization resumes automatically after internet returns.
-Do not use old cloud sales screens for the same restaurant after local cashier activation.
-Never resend a ticket marked uncertain until someone checks the printer paper. Use the
-verification action, then a labelled reprint when needed. A network acknowledgment is not
-proof of paper output.
-
-RECOVERY
-If setup stops, reopen the same installer on the same cashier with the same account and
-network address. Do not delete the FahamPesa folders or database. Existing installations
-from the previous supported release are upgraded by this installer. Another cashier or multiple active branches require a supported migration.
-Backups are stored on the cashier under C:\ProgramData\FahamPesa\Backups. Keep an additional
-protected copy on separate storage and rehearse restoration before live use.
-Changing the cashier IP or replacing its machine requires reconnecting waiter terminals.
-Contact FahamPesa support before moving a live installation or changing its local TLS identity.
-
-
-UPDATE AN EXISTING CASHIER
-1. Finish service, close every FahamPesa sales screen and keep the cashier powered on.
-2. Download this installer from the installation page and open it on the existing cashier.
-3. Choose Update application and approve the update prompt. The update backs up the database and print journal, preserves printer settings and installs the latest restaurant features.
-4. Wait for completion, then reopen FahamPesa on the cashier and waiter terminals.
-5. If interrupted, rerun the same installer. Do not delete data or install an older version.
-
-CANCELLATION APPROVAL
-Cashiers collect payments and print receipts. Cashiers and waiters request cancellations.
-Every request requires a reason. Items stay active until an authorized approver enters a PIN.
-Managers use the same four digit PIN set under Staff. No separate manager approval PIN is required.
-Managers must be active, assigned to the branch and have cancellation approval permission.
-Owners retain their own approval PIN under Settings > Account / Session.
-An approved cancellation records the requester, approver, reason, time and original items.
-Previously submitted items produce a separate kitchen cancellation ticket.
-The same controls apply on the local network during internet outages.
-
-PRINT IMMEDIATELY AFTER PAYMENT
-The payment confirmation screen includes Print Receipt and Next order, or Continue order
-for partial payments. Print Receipt uses the payment already saved. Do not collect the
-payment again. Automatic receipt printing remains enabled. Confirm the CASHIER printer
-assignment in Settings. Check the paper before requesting a labelled copy if a print
-was already accepted or its outcome is uncertain.
-
-ADD STAFF AFTER UPDATING
-1. Owner/Admin opens Staff and selects Add Staff.
-2. Enter the employee name, select the branch and role, then set and confirm a private four digit PIN.
-3. Wait for the ready-to-sign-in confirmation. Each waiter needs a different four digit PIN.
-   Waiters enter their PIN without selecting a name. Cashiers and other staff use
-   Cashier or other staff, select their name and enter their existing PIN.
-4. If login setup is incomplete, finish Set PIN for the existing employee. Do not add the employee again.
-5. Reopen connected terminal screens after updating the main cashier. Existing pairing remains valid when its address and certificate remain unchanged.
-
-CANCELLATION TROUBLESHOOTING
-Update the main cashier with this installer, then close and reopen all connected POS screens.
-Select the approving manager and enter their Staff PIN, including leading zeroes.
-If forgotten or locked, the owner resets the PIN under Staff. Five incorrect attempts
-temporarily lock the staff account for fifteen minutes. Cashiers cannot approve cancellations.
-
-
-FAST WAITER SWITCHING
-Tap the large orange Switch waiter button. Enter your own four digit PIN and tap Sign in.
-There is no name picker for waiters. The owner assigns a unique PIN to each waiter once.
-Saved orders retain their original waiter. The next waiter starts with a clear order screen.
-Unpaid orders remain in Open Orders. Switching waits for saved work and stops while payment
-or kitchen submission is in progress. Wrong or duplicate PINs never select another waiter.
-PIN sign-in works without internet through the running local cashier and restaurant network.
-After Windows restarts, reopen FahamPesa and use the staff PIN. No routine owner login is needed.
-
-
-CASHIER SHIFTS AND COLLECTION CORRECTIONS
-
-Update the existing main cashier to use these controls. No new restaurant setup is needed.
-Start shift tracking at a handover. Prior collections remain in sales history.
-
-1. Open Payments or the cashier POS, select Start shift, and enter the opening cash float.
-2. Cashiers collect payments and end their own shifts without manager approval.
-3. Check M-Pesa receipts against the payment statement before confirming a payment.
-4. To correct collected totals, open My shift, then Correct collections.
-5. Select Cash or M-Pesa. Enter the confirmed collection and explain the difference.
-6. A manager enters their Staff PIN, or the owner enters their approval PIN from Settings.
-7. Recorded sales, customer receipts and expected drawer cash stay intact. The summary
-   shows the confirmed collection, adjustment, approver, time and reason.
-8. Use Shifts to review a previous handover. A collection correction retains its original summary.
-
-For waiter printing with an old cashier binding, confirm the current cashier connection,
-select Reconnect to this cashier and approve with the local owner password.
-Saved printer history remains intact. Check physical paper output after setup.
+This release has automated Windows tests for disabled networking, delayed service
+startup and saved records. A physical power-cut test has not been performed.

@@ -1,0 +1,17 @@
+{
+  "added": [
+    "cashier-startup-release.json",
+    "cashier-startup/FahamPesaCashier.exe",
+    "tools/windows-pos/Update-CashierStartup.ps1"
+  ],
+  "baseline": "b8992195",
+  "sha256": "bef2ab1c2ee0c587af697cb9ecd1230ac43e9c48054f7a0fdfd58a2a3bd9d9df",
+  "changed": [
+    "manifest.json",
+    "Setup.exe",
+    "apps/business-api/dist/coordinator/local-app.js"
+  ],
+  "source": "c76899f8fdf0d808bad4f5b6311ef006cfbd4a5b",
+  "files": 12171,
+  "bytes": 243844096
+}

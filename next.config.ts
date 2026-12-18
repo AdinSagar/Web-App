@@ -33,28 +33,29 @@ const nextConfig: NextConfig = {
   typescript: { ignoreBuildErrors: true },
   eslint: { ignoreDuringBuilds: true },
   async headers() {
-    return [{ source: "/downloads/FahamPesaSetup-b8992195.exe", headers: [{ key: "Content-Type", value: "application/octet-stream" }, { key: "Content-Disposition", value: 'attachment; filename="FahamPesaSetup-b8992195.exe"' }, { key: "Cache-Control", value: "public, max-age=31536000, immutable" }, { key: "X-Content-Type-Options", value: "nosniff" }] }, ...["/api/:path*", "/admin/:path*", "/super-admin/:path*", "/dashboard/:path*", "/staff-dashboard/:path*", "/onboarding/:path*", "/login", "/signup"].map(source=>({source,headers:[{key:"X-Robots-Tag",value:"noindex, nofollow"}]}))];
+    return [{ source: "/downloads/FahamPesaSetup-c76899f8.exe", headers: [{ key: "Content-Type", value: "application/octet-stream" }, { key: "Content-Disposition", value: 'attachment; filename="FahamPesaSetup-c76899f8.exe"' }, { key: "Cache-Control", value: "public, max-age=31536000, immutable" }, { key: "X-Content-Type-Options", value: "nosniff" }] }, ...["/api/:path*", "/admin/:path*", "/super-admin/:path*", "/dashboard/:path*", "/staff-dashboard/:path*", "/onboarding/:path*", "/login", "/signup"].map(source=>({source,headers:[{key:"X-Robots-Tag",value:"noindex, nofollow"}]}))];
   },
   async redirects() {
     return [
-      { source: "/downloads/FahamPesaSetup-da8bd8d2.exe", destination: "/downloads/FahamPesaSetup-b8992195.exe", permanent: false },
-      { source: "/downloads/FahamPesaSetup-4b727d1b.exe", destination: "/downloads/FahamPesaSetup-b8992195.exe", permanent: false },
-      { source: "/downloads/FahamPesaSetup-be504252.exe", destination: "/downloads/FahamPesaSetup-b8992195.exe", permanent: false },
-      { source: "/downloads/FahamPesaSetup-98ed94d4.exe", destination: "/downloads/FahamPesaSetup-b8992195.exe", permanent: false },
-      { source: "/downloads/FahamPesaSetup-6dc8cf5d.exe", destination: "/downloads/FahamPesaSetup-b8992195.exe", permanent: false },
-      { source: "/downloads/FahamPesaSetup.exe", destination: "/downloads/FahamPesaSetup-b8992195.exe", permanent: false },
-      { source: "/downloads/FahamPesaSetup-ff1983ec.exe", destination: "/downloads/FahamPesaSetup-b8992195.exe", permanent: false },
-      { source: "/downloads/FahamPesaSetup-0bf1de16.exe", destination: "/downloads/FahamPesaSetup-b8992195.exe", permanent: false },
-      { source: "/downloads/FahamPesaSetup-1b10031d.exe", destination: "/downloads/FahamPesaSetup-b8992195.exe", permanent: false },
-      { source: "/downloads/FahamPesaSetup-26679426.exe", destination: "/downloads/FahamPesaSetup-b8992195.exe", permanent: false },
-      { source: "/downloads/FahamPesaSetup-24575ca7.exe", destination: "/downloads/FahamPesaSetup-b8992195.exe", permanent: false },
-      { source: "/downloads/FahamPesaSetup-f4d183e1.exe", destination: "/downloads/FahamPesaSetup-b8992195.exe", permanent: false },
-      { source: "/downloads/FahamPesaSetup-fe894291.exe", destination: "/downloads/FahamPesaSetup-b8992195.exe", permanent: false },
-      { source: "/downloads/FahamPesaSetup-aa65a82e.exe", destination: "/downloads/FahamPesaSetup-b8992195.exe", permanent: false },
-      { source: "/downloads/FahamPesaSetup-6c2ee505.exe", destination: "/downloads/FahamPesaSetup-b8992195.exe", permanent: false },
-      { source: "/downloads/FahamPesaSetup-cb792222.exe", destination: "/downloads/FahamPesaSetup-b8992195.exe", permanent: false },
-      { source: "/downloads/FahamPesa-Windows-Offline-61eee875.zip", destination: "/downloads/FahamPesaSetup-b8992195.exe", permanent: false },
-      { source: "/downloads/FahamPesa-Windows-Offline-44fbd05.zip", destination: "/downloads/FahamPesaSetup-b8992195.exe", permanent: false },
+      { source: "/downloads/FahamPesaSetup-b8992195.exe", destination: "/downloads/FahamPesaSetup-c76899f8.exe", permanent: false },
+      { source: "/downloads/FahamPesaSetup-da8bd8d2.exe", destination: "/downloads/FahamPesaSetup-c76899f8.exe", permanent: false },
+      { source: "/downloads/FahamPesaSetup-4b727d1b.exe", destination: "/downloads/FahamPesaSetup-c76899f8.exe", permanent: false },
+      { source: "/downloads/FahamPesaSetup-be504252.exe", destination: "/downloads/FahamPesaSetup-c76899f8.exe", permanent: false },
+      { source: "/downloads/FahamPesaSetup-98ed94d4.exe", destination: "/downloads/FahamPesaSetup-c76899f8.exe", permanent: false },
+      { source: "/downloads/FahamPesaSetup-6dc8cf5d.exe", destination: "/downloads/FahamPesaSetup-c76899f8.exe", permanent: false },
+      { source: "/downloads/FahamPesaSetup.exe", destination: "/downloads/FahamPesaSetup-c76899f8.exe", permanent: false },
+      { source: "/downloads/FahamPesaSetup-ff1983ec.exe", destination: "/downloads/FahamPesaSetup-c76899f8.exe", permanent: false },
+      { source: "/downloads/FahamPesaSetup-0bf1de16.exe", destination: "/downloads/FahamPesaSetup-c76899f8.exe", permanent: false },
+      { source: "/downloads/FahamPesaSetup-1b10031d.exe", destination: "/downloads/FahamPesaSetup-c76899f8.exe", permanent: false },
+      { source: "/downloads/FahamPesaSetup-26679426.exe", destination: "/downloads/FahamPesaSetup-c76899f8.exe", permanent: false },
+      { source: "/downloads/FahamPesaSetup-24575ca7.exe", destination: "/downloads/FahamPesaSetup-c76899f8.exe", permanent: false },
+      { source: "/downloads/FahamPesaSetup-f4d183e1.exe", destination: "/downloads/FahamPesaSetup-c76899f8.exe", permanent: false },
+      { source: "/downloads/FahamPesaSetup-fe894291.exe", destination: "/downloads/FahamPesaSetup-c76899f8.exe", permanent: false },
+      { source: "/downloads/FahamPesaSetup-aa65a82e.exe", destination: "/downloads/FahamPesaSetup-c76899f8.exe", permanent: false },
+      { source: "/downloads/FahamPesaSetup-6c2ee505.exe", destination: "/downloads/FahamPesaSetup-c76899f8.exe", permanent: false },
+      { source: "/downloads/FahamPesaSetup-cb792222.exe", destination: "/downloads/FahamPesaSetup-c76899f8.exe", permanent: false },
+      { source: "/downloads/FahamPesa-Windows-Offline-61eee875.zip", destination: "/downloads/FahamPesaSetup-c76899f8.exe", permanent: false },
+      { source: "/downloads/FahamPesa-Windows-Offline-44fbd05.zip", destination: "/downloads/FahamPesaSetup-c76899f8.exe", permanent: false },
       { source: "/business/guides/:path*", destination: "/guides/:path*", permanent: true },
       { source: "/subscription", destination: "/business/get-started", permanent: true },
       { source: "/pricing", destination: "/business/get-started", permanent: true },
@@ -123,5 +124,6 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
 
 

@@ -44,7 +44,7 @@ export function DownloadModal({ open, onOpenChange }: DownloadModalProps) {
   }
 
   const handleWindowsDownload = () => {
-    triggerDownload(BUSINESS_INSTALL_URL, 'FahamPesaSetup-b8992195.exe')
+    triggerDownload(BUSINESS_INSTALL_URL, 'FahamPesaSetup-c76899f8.exe')
   }
 
   const handleAndroidDownload = () => {
@@ -172,7 +172,7 @@ export function DownloadModal({ open, onOpenChange }: DownloadModalProps) {
               Windows offline setup
             </p>
             <ol className="list-decimal pl-5 font-inter text-[16px] text-[#001031] space-y-2">
-              <li>Download and open FahamPesaSetup-b8992195.exe on the cashier computer</li>
+              <li>Download and open FahamPesaSetup-c76899f8.exe on the cashier computer</li>
               <li>Sign in as the owner and follow the installation wizard</li>
               <li>Connect waiter terminals and test the kitchen and receipt printers</li>
             </ol>
@@ -195,4 +195,5 @@ export function DownloadModal({ open, onOpenChange }: DownloadModalProps) {
     document.body
   )
 }
+
 
