@@ -1,32 +1,27 @@
-FAHAMPESA CASHIER STARTUP UPDATE
-Version 2026.12.17.4, Build c76899f8
-File: FahamPesaSetup-c76899f8.exe
+FAHAMPESA CASHIER PRINTING UPDATE
+Version 2026.12.17.5, Build e6976764
+File: FahamPesaSetup-e6976764.exe
 
-Update only the existing cashier running application b8992195.
-The waiter and its printer do not need an update.
+For the existing cashier with startup build c76899f8 installed.
+Update the CASHIER ONLY. Leave the waiter computer unchanged.
 
-1. Save current orders, finish the current payment and close the cashier screen.
-2. Download FahamPesaSetup-c76899f8.exe from https://fahampesa.com/installation.
-3. Run it on the CASHIER and choose Update application.
-4. Wait for the completion message.
-5. Open FahamPesa POS from the cashier desktop. Use this new shortcut,
-   not an old pinned browser shortcut which opens the network IP address.
-6. The startup screen waits for the local service, then opens
-   https://localhost:18443. Choose Cashier or other staff, select the cashier,
-   and sign in with the existing PIN.
-7. Confirm saved orders and shift history. Restart Windows and test the new
-   desktop shortcut with Wi-Fi disabled. Reconnect the restaurant network
-   before using the waiter and network printing.
+1. Keep the cashier open. Finish the current print before updating.
+2. Download FahamPesaSetup-e6976764.exe from https://fahampesa.com/installation.
+3. Run it on the cashier and choose Update application.
+4. Wait for the cashier printing connected message.
+5. Refresh Settings > Printers and select Test cashier printer once.
+6. Confirm paper comes from the correct cashier printer.
 
-The cashier local address does not depend on Wi-Fi or internet.
-The waiter still uses its existing LAN address and connection code.
-Printer destinations, receipts, shifts, staff, sales and database tables stay intact.
-The update does not reset daily sales, import records or change payment totals.
+The cashier print service connects through https://localhost:18443.
+USB printing no longer relies on the cashier Wi-Fi address.
+Network printers and waiter communication still need the restaurant network.
+The waiter needs no update, reconnection or new connection code.
 
-If the local service takes longer to start, use Try again in the startup screen.
-If an error appears during the update, send support the exact message.
-Do not uninstall, delete data, repair the network, or reconnect the waiter for this fix.
-Older or different application versions stop safely for support review.
+Printer assignments, receipt layout, authorization, print history, staff,
+sales, shifts and payment totals stay in place. No database migration runs.
+The installer checks the print service connection and restores the previous
+printing files if the connection check fails.
 
-This release has automated Windows tests for disabled networking, delayed service
-startup and saved records. A physical power-cut test has not been performed.
+Automated Windows tests cover the native print spooler with network adapters
+disabled, exact receipt bytes, service restart and duplicate prevention.
+Physical output must still be confirmed on the customer's printer.

@@ -1,7 +1,7 @@
-name: Publish verified cashier startup installer
+name: Publish verified cashier printing installer
 on:
   push:
-    branches: [codex/website-cashier-startup]
+    branches: [codex/website-cashier-printing]
     paths: [.github/workflows/receipt-layout-release.yml]
 permissions:
   contents: read
@@ -19,15 +19,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          curl --fail --location --retry 3 'https://cashier-startup-transfer-c76899f8-production.up.railway.app/release.zip' -o release.zip
-          printf '%s\n' 'f33ff9361aa9d77dc097b21a9cee91948590417d48b3a50780e238489adcae18  release.zip' | sha256sum --check
+          curl --fail --location --retry 3 'https://cashier-printing-transfer-e6976764-production.up.railway.app/release.zip' -o release.zip
+          printf '%s\n' '8ac9113c9d881a51918c27aa92d31f19cb6ac136d383dd02f2eb88ae8e8eff16  release.zip' | sha256sum --check
           unzip -q release.zip -d verified
-          mv verified/FahamPesaSetup.exe FahamPesaSetup-c76899f8.exe
-          printf '%s\n' 'bef2ab1c2ee0c587af697cb9ecd1230ac43e9c48054f7a0fdfd58a2a3bd9d9df  FahamPesaSetup-c76899f8.exe' > SHA256SUMS-c76899f8.txt
-          sha256sum --check SHA256SUMS-c76899f8.txt
-          test "$(stat --format=%s FahamPesaSetup-c76899f8.exe)" = 243844096
-          gh release create windows-startup-c76899f8 FahamPesaSetup-c76899f8.exe SHA256SUMS-c76899f8.txt verified/package-evidence.json docs/releases/windows-cashier-startup-verification.json --target "$GITHUB_SHA" --title 'FahamPesa 2026.12.17.4 cashier offline startup' --notes-file docs/releases/windows-cashier-startup.md
-          curl --fail --location --retry 3 'https://github.com/AdinSagar/Web-App/releases/download/windows-startup-c76899f8/FahamPesaSetup-c76899f8.exe' -o public-verified.exe
-          printf '%s\n' 'bef2ab1c2ee0c587af697cb9ecd1230ac43e9c48054f7a0fdfd58a2a3bd9d9df  public-verified.exe' | sha256sum --check
-          test "$(stat --format=%s public-verified.exe)" = 243844096
+          mv verified/FahamPesaSetup.exe FahamPesaSetup-e6976764.exe
+          printf '%s\n' '4daef101776dcfad35b6efb69d550be1cd908df354d79b2494868800a67609d0  FahamPesaSetup-e6976764.exe' > SHA256SUMS-e6976764.txt
+          sha256sum --check SHA256SUMS-e6976764.txt
+          test "$(stat --format=%s FahamPesaSetup-e6976764.exe)" = 243846144
+          gh release create windows-printing-e6976764 FahamPesaSetup-e6976764.exe SHA256SUMS-e6976764.txt verified/package-evidence.json verified/printing-verification.json --target "$GITHUB_SHA" --title 'FahamPesa 2026.12.17.5 cashier local printing' --notes-file docs/releases/windows-cashier-printing.md
+          curl --fail --location --retry 3 'https://github.com/AdinSagar/Web-App/releases/download/windows-printing-e6976764/FahamPesaSetup-e6976764.exe' -o public-verified.exe
+          printf '%s\n' '4daef101776dcfad35b6efb69d550be1cd908df354d79b2494868800a67609d0  public-verified.exe' | sha256sum --check
+          test "$(stat --format=%s public-verified.exe)" = 243846144
 

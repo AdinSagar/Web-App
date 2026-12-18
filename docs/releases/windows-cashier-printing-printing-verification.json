@@ -1,0 +1,19 @@
+{
+  "restartNoDuplicate": true,
+  "reinstallIdempotent": true,
+  "addedInstalledFiles": [
+    "tools/windows-pos/cashier-print-agent.mjs"
+  ],
+  "cashierApiHeartbeat": true,
+  "printerConfigurationPreserved": true,
+  "networkAdaptersDisabled": true,
+  "cashierSaleOffline": true,
+  "physicalPrinterTest": false,
+  "waiterLanLoginPreserved": true,
+  "changedInstalledFiles": [
+    "tools/windows-pos/print-supervisor.mjs"
+  ],
+  "source": "e6976764a66c271847f6f1cd0b8c03a607a73edb",
+  "windowsSpoolerReceiptBytes": true,
+  "existingDataPreserved": true
+}
