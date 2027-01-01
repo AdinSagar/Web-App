@@ -4,9 +4,9 @@ import { fileURLToPath } from 'node:url';
 import { acceptedRestaurantRelease } from '../src/lib/restaurant-release-gate.mjs';
 
 // Verify the exact immutable release asset, not a generic installer redirect.
-// Windows security and physical acceptance are independent prerequisites, not
-// proven by this hash check. An approved unsigned release still requires secure
-// updates, tamper checks and exact-byte clean Windows acceptance.
+// Windows security and automated acceptance are independent prerequisites, not
+// proven by this hash check. Physical acceptance remains required before live
+// restaurant operations. Never change or rebuild the accepted installer bytes.
 export async function verifyInstallerBytes(response, release) {
   if (!response.ok || !response.body) throw Error('Restaurant installer download unavailable');
   const hash = createHash('sha256');
