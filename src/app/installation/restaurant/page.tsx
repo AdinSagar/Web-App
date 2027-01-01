@@ -21,12 +21,12 @@ export default function RestaurantInstallationPage() {
         <p className="mt-3 text-[#475569]">Install the dedicated restaurant software on your cashier and waiter terminals. Windows 10 and 11 x64. Internet connection required.</p>
         <a href={release.url} className="mt-6 inline-flex rounded-xl bg-[#ff6b00] px-6 py-4 font-semibold text-white hover:bg-[#d95700]">Download Restaurant</a>
         <p className="mt-4 text-sm text-[#475569]">Version {release.version} · {(release.bytes / 1000000).toFixed(1)} MB</p>
-        <dl className="mt-4 grid gap-2 text-sm"><dt className="font-semibold">Verified publisher</dt><dd>{release.publisher}</dd><dt className="font-semibold">SHA-256</dt><dd><code className="break-all">{release.sha256}</code></dd></dl>
+        <dl className="mt-4 grid gap-2 text-sm"><dt className="font-semibold">Windows publisher</dt><dd>{release.authenticodeStatus === 'Valid' ? release.publisher : 'Unsigned installer (unknown publisher)'}</dd><dt className="font-semibold">SHA-256</dt><dd><code className="break-all">{release.sha256}</code></dd></dl>
       </section>
       <section className="mt-6 rounded-2xl border border-gray-100 bg-white p-6 sm:p-8">
         <h2 className="text-xl font-semibold">Installation</h2>
         <ol className="mt-4 list-decimal space-y-3 pl-5 text-[#475569]">
-          <li>Download and open the Restaurant installer. Confirm the verified publisher before approving installation.</li>
+          <li>Download the Restaurant installer from this page and check its SHA-256 checksum. {release.authenticodeStatus === 'Valid' ? 'Confirm the verified publisher before approving installation.' : 'Windows may show Unknown publisher. Only approve the normal administrator confirmation after checking the download and checksum. Do not disable Windows security protections or bypass malware warnings.'}</li>
           <li>Sign in using your restaurant owner account. Select the restaurant, branch and device role.</li>
           <li>Follow automatic configuration. Keep the printers powered on and connected to the restaurant network.</li>
           <li>Confirm printer assignments with a test receipt or kitchen ticket. Staff sign in using their own PIN.</li>
