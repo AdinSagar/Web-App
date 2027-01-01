@@ -4,6 +4,7 @@ import Link from "next/link"
 import { useEffect, useState } from "react"
 import { createPortal } from "react-dom"
 import { BUSINESS_INSTALL_URL } from "@/lib/business-app"
+import RestaurantDownloadOption from "@/components/RestaurantDownloadOption"
 
 // Asset URLs from Figma
 const imgBiWindows = "https://www.figma.com/api/mcp/asset/d9361664-08e7-4c01-a7f9-942c8d370f42";
@@ -167,6 +168,7 @@ export function DownloadModal({ open, onOpenChange }: DownloadModalProps) {
             </div>
           </div>
 
+          <RestaurantDownloadOption onSelect={() => onOpenChange(false)} />
           <div className="flex flex-col gap-[10px] w-full">
             <p className="font-inter font-medium text-[18px] text-[#001031] leading-none">
               Windows offline setup
