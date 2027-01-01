@@ -18,7 +18,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: AdinSagar/Web-App
       RELEASE_TAG: restaurant-pos-2027.01.01.1
-      WEBSITE_SHA: c282bdb95f916b6023fc579f9ff299c988767fac
+      WEBSITE_SHA: 0cbfa651bda3b582519486a41fd92583c0d68ecb
       EXE: FahamPesaRestaurantSetup-2027.01.01.1-ffc0c12cc108.exe
       INSTALLER_SHA: ffc0c12cc10860a36e2ec042799cb4a10ac8d6a8900755a35205bb46dbb71c1f
       INSTALLER_BYTES: '159924224'
