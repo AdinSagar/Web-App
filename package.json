@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/verify-restaurant-download.mjs && node scripts/prepare-windows-download.mjs && next build",
+    "build": "node --test tests/restaurant-release-gate.test.mjs tests/prepare-restaurant-download.test.mjs && node scripts/prepare-restaurant-download.mjs && node scripts/prepare-windows-download.mjs && next build",
     "start": "next start",
     "lint": "next lint"
   },

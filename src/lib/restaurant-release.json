@@ -1,1 +1,58 @@
-{"release":null}
+{
+  "release": {
+    "status": "automated-accepted",
+    "product": "restaurant-pos",
+    "sourceCommit": "54f4fc6e598eade9e62e50f753973e27ce923976",
+    "version": "2027.01.01.1",
+    "bytes": 159924224,
+    "sha256": "ffc0c12cc10860a36e2ec042799cb4a10ac8d6a8900755a35205bb46dbb71c1f",
+    "physicalAcceptance": "PENDING",
+    "liveOperations": false,
+    "extendedVerification": "PENDING",
+    "extendedVerificationDeferredByOwner": true,
+    "evidenceSha256": "f8ddca24fddd4d91e82abdd0ba597df7c1c93e16bacc31d72f68246ada4062e2",
+    "evidenceReference": "Initial Linux artifact 18385779085, 95 passed; only failed legacy print fixture passed in run 53103108424",
+    "publisher": null,
+    "authenticodeStatus": "NotSigned",
+    "unknownPublisherException": true,
+    "acceptedAt": "2027-01-01T07:01:48Z",
+    "gates": {
+      "postgresIntegration": true,
+      "financialOrderPrinterReconciliation": true,
+      "windowsHostedCleanInstall": true,
+      "windowsHostedOwnerForm": true,
+      "fourPrinterRoutingDatabase": true,
+      "printerRecoveryAutomated": true,
+      "cashierTerminalFailoverAutomated": true,
+      "oneActiveCashierHandover": true,
+      "shiftAndOwnerReconciliation": true,
+      "backupRestoreMigrationFixture": true,
+      "automatedSecurityAndUiChecks": true,
+      "installerIntegrityAndWindowsSecurity": true,
+      "ownerSetupAndSecureUpdates": true,
+      "productionUpdateKeyPreserved": true,
+      "exactCandidateBytesVerified": true,
+      "productionBackupVerified": true,
+      "productionBackendDeployed": true,
+      "productionAuthorization": true
+    },
+    "evidence": {
+      "linuxRun": 53101993285,
+      "printRecoveryRun": 53103108424,
+      "printRecoveryStep": "success",
+      "windowsArtifact": 18385783624,
+      "windowsArchiveSha256": "2d78e3fd6ae1ab5f85149d5aae1e543aac3a262e6cdd63a69697c6740b7d132a",
+      "ownerSetupArtifact": 18386682686,
+      "backendCommit": "bd18c8c2d012573188b6afd12cd412a6e433f91b",
+      "backendDeployment": "b213b7b7-d3d8-4e57-becf-ada0d5b1d622",
+      "productionBackupRestoredTables": 123,
+      "productionBackupSha256": "fb0c828269565ae9249963af3f065792cb53d256c88e8f4a92916b2cfeb45f11"
+    },
+    "outstanding": [
+      "Four-hour endurance and final load reconciliation",
+      "Three real packet-loss profiles",
+      "Physical Windows 10 and Windows 11 and actual printer/cashier failover",
+      "Actual customer-specific migration and live owner workflow acceptance"
+    ]
+  }
+}

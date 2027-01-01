@@ -19,7 +19,7 @@ export default function RestaurantInstallationPage() {
         <p className="text-sm font-semibold text-[#d95700]">FAHAM PESA RESTAURANT POS</p>
         <h1 className="mt-3 text-3xl font-semibold font-archivo sm:text-4xl">Restaurant</h1>
         <p className="mt-3 text-[#475569]">Dedicated cloud Restaurant POS for cashier and waiter terminals. Windows 10 and 11 x64 are the target platforms. Internet connection required.</p>
-        <p className="mt-4 text-sm font-semibold text-[#475569]">Automated acceptance completed. Supervised technician installation only. Physical Windows 10 and 11, actual printer output and onsite recovery must be verified before live restaurant operations.</p>
+        <p className="mt-4 text-sm font-semibold text-[#475569]">Critical automated integration and Windows installer checks completed. Supervised technician installation only. Extended four-hour endurance and packet-loss verification remain outstanding. Physical Windows 10 and 11, actual printer output, customer migration where applicable, and onsite recovery must be verified before live restaurant operations.</p>
         <a href={release.url} className="mt-6 inline-flex rounded-xl bg-[#ff6b00] px-6 py-4 font-semibold text-white hover:bg-[#d95700]">Download Restaurant</a>
         <p className="mt-4 text-sm text-[#475569]">Version {release.version} · {(release.bytes / 1000000).toFixed(1)} MB</p>
         <dl className="mt-4 grid gap-2 text-sm"><dt className="font-semibold">Windows publisher</dt><dd>{release.authenticodeStatus === 'Valid' ? release.publisher : 'Unsigned installer (unknown publisher)'}</dd><dt className="font-semibold">SHA-256</dt><dd><code className="break-all">{release.sha256}</code></dd></dl>
