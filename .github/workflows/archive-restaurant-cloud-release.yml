@@ -1,0 +1,69 @@
+name: Verify public Restaurant Cloud installer and retain immutable release asset
+on:
+  push:
+    branches: [release/restaurant-cloud-artifact-2027.01.01.1]
+    paths: [.github/workflows/archive-restaurant-cloud-release.yml]
+permissions:
+  contents: read
+concurrency:
+  group: restaurant-public-archive-202701011
+  cancel-in-progress: false
+jobs:
+  verify-and-archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: AdinSagar/Web-App
+      RELEASE_TAG: restaurant-pos-2027.01.01.1
+      WEBSITE_SHA: c282bdb95f916b6023fc579f9ff299c988767fac
+      EXE: FahamPesaRestaurantSetup-2027.01.01.1-ffc0c12cc108.exe
+      INSTALLER_SHA: ffc0c12cc10860a36e2ec042799cb4a10ac8d6a8900755a35205bb46dbb71c1f
+      INSTALLER_BYTES: '159924224'
+    steps:
+      - name: Verify actual public website, cloud runtime and exact executable
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          curl -fsS --retry 2 --max-time 30 https://fahampesa.com/installation/restaurant -o restaurant.html
+          grep -q 'Download Restaurant' restaurant.html
+          grep -q '2027.01.01.1' restaurant.html
+          grep -q "$INSTALLER_SHA" restaurant.html
+          grep -q 'https://fahampesa.com/downloads/FahamPesaSetup-2027.01.01.1.exe' restaurant.html
+          grep -q 'Internet connection required' restaurant.html
+          grep -q 'onsite recovery' restaurant.html
+          curl -fsS --max-time 30 https://fahampesa.com/installation -o legacy.html
+          grep -q '/downloads/FahamPesaSetup-f1606edb.exe' legacy.html
+          curl -fsS --max-time 30 -I https://fahampesa.com/downloads/FahamPesaSetup-f1606edb.exe > legacy-headers.txt
+          grep -qi 'content-length: 243854848' legacy-headers.txt
+          curl -fsS --max-time 180 --retry 2 -D download-headers.txt https://fahampesa.com/downloads/FahamPesaSetup-2027.01.01.1.exe -o "$EXE"
+          grep -qi 'content-disposition: attachment' download-headers.txt
+          printf '%s  %s\n' "$INSTALLER_SHA" "$EXE" > SHA256SUMS.txt
+          sha256sum --check SHA256SUMS.txt
+          test "$(stat --format=%s "$EXE")" = "$INSTALLER_BYTES"
+          python3 -c 'from pathlib import Path; import os; assert Path(os.environ["EXE"]).open("rb").read(2)==b"MZ"'
+          origin=https://restaurant-installation-api-production.up.railway.app
+          curl -fsS --max-time 30 "$origin/health" -o health.json
+          curl -fsS --max-time 30 "$origin/api/v1/runtime" -o runtime.json
+          curl -fsS --max-time 30 "$origin/" -o workspace.html
+          grep -Eq 'app\.bundle\.[a-z0-9]+\.js' workspace.html
+          auth=$(curl -sS --max-time 30 -o auth.json -w '%{http_code}' "$origin/api/v1/restaurant-devices/readiness")
+          test "$auth" = 401 || test "$auth" = 403
+          python3 -c 'import json; h=json.load(open("health.json")); assert h["status"]=="ok" and h["database"]=="connected"; assert json.load(open("runtime.json"))["mode"]=="CLOUD"'
+          printf '%s\n' "Verified public installer SHA-256: $INSTALLER_SHA; bytes: $INSTALLER_BYTES; live backend database connected; protected owner setup endpoint; legacy installer path preserved."
+      - name: Retain verified bytes as a versioned public release without replacing legacy release
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          if gh release view "$RELEASE_TAG" --repo "$GH_REPO" >/dev/null 2>&1; then
+            gh release download "$RELEASE_TAG" --repo "$GH_REPO" --pattern "$EXE" --dir existing
+            printf '%s  %s\n' "$INSTALLER_SHA" "existing/$EXE" | sha256sum --check
+          else
+            gh release create "$RELEASE_TAG" "$EXE" SHA256SUMS.txt --repo "$GH_REPO" --target "$WEBSITE_SHA" --latest=false --title "FahamPesa Restaurant Cloud 2027.01.01.1" --notes "Exact Windows-tested installer for supervised onsite acceptance. Windows 10/11 x64 target; internet required; approved unsigned-publisher exception. Critical automated PostgreSQL and Windows fixture checks passed. Actual equipment and customer acceptance before live operations. Extended endurance and packet-loss tests remain outstanding. Legacy installer unchanged."
+          fi
+          curl -fsSL --retry 2 --max-time 180 "https://github.com/$GH_REPO/releases/download/$RELEASE_TAG/$EXE" -o archive-verified.exe
+          printf '%s  %s\n' "$INSTALLER_SHA" archive-verified.exe | sha256sum --check
+          test "$(stat --format=%s archive-verified.exe)" = "$INSTALLER_BYTES"
+          echo 'PUBLIC_RESTAURANT_DOWNLOAD_AND_DURABLE_ARCHIVE_VERIFIED'
